@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>文件管理 on hmz的个人博客</title><link>https://Mosfei.github.io/profile/tags/%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86/</link><description>Recent content in 文件管理 on hmz的个人博客</description><generator>Hugo</generator><language>zh-cn</language><lastBuildDate>Thu, 26 Nov 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://Mosfei.github.io/profile/tags/%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86/index.xml" rel="self" type="application/rss+xml"/><item><title>Linux文件管理及文件过滤实践</title><link>https://Mosfei.github.io/profile/posts/lab-2/</link><pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate><guid>https://Mosfei.github.io/profile/posts/lab-2/</guid><description>&lt;h2 id="实验二linux文件管理及文件过滤实践"&gt;实验二：Linux文件管理及文件过滤实践&lt;/h2&gt;
+&lt;h3 id="一实验目的"&gt;一、实验目的&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;掌握 Linux 系统下的文件管理操作（创建、复制、移动、删除、链接等）；&lt;/li&gt;
+&lt;li&gt;掌握 Vim 编辑器的基本使用方法（进入、编辑、保存、查找、替换等）；&lt;/li&gt;
+&lt;li&gt;掌握 grep、sed、awk 等文本过滤器工具的基本用法；&lt;/li&gt;
+&lt;li&gt;理解并运用正则表达式进行文本匹配以及管道；&lt;/li&gt;
+&lt;li&gt;能够组合使用这些工具对文本文件进行查看、检索、过滤与统计。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="二实验原理"&gt;二、实验原理&lt;/h3&gt;
+&lt;h4 id="1-vim-编辑器"&gt;1. Vim 编辑器&lt;/h4&gt;
+&lt;p&gt;​ Vim 是 Vi 的增强版，采用「多模式」设计，核心模式包括：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: center"&gt;模式&lt;/th&gt;
+&lt;th style="text-align: center"&gt;进入方式&lt;/th&gt;
+&lt;th style="text-align: center"&gt;主要用途&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: center"&gt;普通模式（Normal）&lt;/td&gt;
+&lt;td style="text-align: center"&gt;打开文件后默认 / 按 Esc&lt;/td&gt;
+&lt;td style="text-align: center"&gt;移动光标、删除、复制、粘贴、保存退出&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: center"&gt;插入模式（Insert）&lt;/td&gt;
+&lt;td style="text-align: center"&gt;普通模式按 &lt;code&gt;i&lt;/code&gt; / &lt;code&gt;a&lt;/code&gt; / &lt;code&gt;o&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;输入文本&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: center"&gt;命令模式（Command-line）&lt;/td&gt;
+&lt;td style="text-align: center"&gt;普通模式按 &lt;code&gt;:&lt;/code&gt; / &lt;code&gt;/&lt;/code&gt; / &lt;code&gt;?&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;执行 &lt;code&gt;:w&lt;/code&gt; 保存、&lt;code&gt;:q&lt;/code&gt; 退出、&lt;code&gt;/&lt;/code&gt; 查找等&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: center"&gt;可视模式（Visual）&lt;/td&gt;
+&lt;td style="text-align: center"&gt;普通模式按 &lt;code&gt;v&lt;/code&gt; / &lt;code&gt;V&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;选中文本块进行批量操作&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h4 id="2-正则表达式grep--sed--awk-的共同基础"&gt;2. 正则表达式（grep / sed / awk 的共同基础）&lt;/h4&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: center"&gt;符号&lt;/th&gt;
+&lt;th style="text-align: center"&gt;含义&lt;/th&gt;
+&lt;th style="text-align: center"&gt;示例&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: center"&gt;&lt;code&gt;^&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;行首匹配&lt;/td&gt;
+&lt;td style="text-align: center"&gt;&lt;code&gt;^root&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: center"&gt;&lt;code&gt;$&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;行尾匹配&lt;/td&gt;
+&lt;td style="text-align: center"&gt;&lt;code&gt;bash$&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: center"&gt;&lt;code&gt;.&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;任意单个字符&lt;/td&gt;
+&lt;td style="text-align: center"&gt;&lt;code&gt;a.c&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: center"&gt;&lt;code&gt;*&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;前一项重复 0 次以上&lt;/td&gt;
+&lt;td style="text-align: center"&gt;&lt;code&gt;ab*&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: center"&gt;&lt;code&gt;[]&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;字符集&lt;/td&gt;
+&lt;td style="text-align: center"&gt;&lt;code&gt;[0-9]&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: center"&gt;&lt;code&gt;\&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;转义字符&lt;/td&gt;
+&lt;td style="text-align: center"&gt;&lt;code&gt;\.&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: center"&gt;&lt;code&gt;+&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;重复 1 次以上（扩展）&lt;/td&gt;
+&lt;td style="text-align: center"&gt;&lt;code&gt;a+&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: center"&gt;&lt;code&gt;{n}&lt;/code&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;重复 n 次&lt;/td&gt;
+&lt;td style="text-align: center"&gt;&lt;code&gt;[0-9]{3}&lt;/code&gt;&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h4 id="3-grep文本检索"&gt;3. grep（文本检索）&lt;/h4&gt;
+&lt;p&gt;​ grep 按行扫描文本，输出匹配（或不匹配）的行，适合「在文件中找内容」。&lt;/p&gt;</description></item><item><title>实验一：Linux安装及基本命令练习</title><link>https://Mosfei.github.io/profile/posts/lab-1/</link><pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate><guid>https://Mosfei.github.io/profile/posts/lab-1/</guid><description>&lt;h2 id="实验一linux安装及基本命令练习"&gt;实验一：Linux安装及基本命令练习&lt;/h2&gt;
+&lt;h3 id="一-实验目的"&gt;一、 实验目的&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;掌握虚拟机软件（如 VMware Workstation 或 VirtualBox）的基本使用方法；&lt;/li&gt;
+&lt;li&gt;熟悉 Linux 操作系统（如 CentOS / Ubuntu）的安装流程；&lt;/li&gt;
+&lt;li&gt;学会通过虚拟机克隆 / 导入导出功能快速部署多台 Linux 系统；&lt;/li&gt;
+&lt;li&gt;掌握使用 SSH 命令实现 Linux 系统之间的远程连接。&lt;/li&gt;
+&lt;li&gt;掌握 Linux 系统的基本目录操作、文件操作命令&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3 id="二实验原理"&gt;二、实验原理&lt;/h3&gt;
+&lt;h4 id="1-虚拟机技术"&gt;1. 虚拟机技术&lt;/h4&gt;
+&lt;p&gt;​ 虚拟机软件通过软件模拟具有完整硬件系统功能的计算机系统，在物理机上虚拟出多台独立运行的客户机（Guest OS），每台客户机可安装不同的操作系统。虚拟化层（Hypervisor）负责把宿主机的 CPU、内存、磁盘、网络等物理资源抽象并分配给各虚拟机，使多个系统可以在同一台物理机上并行运行而互不干扰。&lt;/p&gt;
+&lt;h4 id="2-虚拟网络模式"&gt;2. 虚拟网络模式&lt;/h4&gt;
+&lt;p&gt;​ 虚拟机常用的网络连接模式有桥接（Bridged）、NAT 与仅主机（Host-only）：&lt;/p&gt;
+&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th style="text-align: center"&gt;模式&lt;/th&gt;
+&lt;th style="text-align: center"&gt;特点&lt;/th&gt;
+&lt;th style="text-align: center"&gt;适用场景&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;
+&lt;tr&gt;
+&lt;td style="text-align: center"&gt;&lt;strong&gt;桥接&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;虚拟机与宿主机处于同一物理网段，拥有独立 IP，可被局域网其他机器访问&lt;/td&gt;
+&lt;td style="text-align: center"&gt;需要虚拟机像真实主机一样联网/被访问&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: center"&gt;&lt;strong&gt;NAT&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;虚拟机通过宿主机共享上网，外部不能直接访问虚拟机（可做端口映射）&lt;/td&gt;
+&lt;td style="text-align: center"&gt;仅需虚拟机访问外网，搭建简单&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td style="text-align: center"&gt;&lt;strong&gt;仅主机&lt;/strong&gt;&lt;/td&gt;
+&lt;td style="text-align: center"&gt;虚拟机仅与宿主机及同模式虚拟机互通，不连外网&lt;/td&gt;
+&lt;td style="text-align: center"&gt;封闭的实验/测试环境&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;h4 id="3-虚拟机克隆与导入导出"&gt;3. 虚拟机克隆与导入导出&lt;/h4&gt;
+&lt;p&gt;​ 克隆（Clone）可在不破坏原虚拟机的前提下生成一份完全相同的副本；导入 / 导出（Export / Import，常导出为 OVA/OVF 文件）则把整台虚拟机打包成文件，便于备份与迁移到其他宿主机。本实验用导出第一台虚拟机文件、再导入生成第二台的方式快速部署。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;4. SSH 远程连接&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;​ SSH（Secure Shell）是一种加密网络协议，用于在不安全网络上安全地运行网络服务。通过 SSH，用户可以从一台 Linux 系统远程登录另一台 Linux 系统，执行命令和传输文件。其默认端口为 22，登录认证支持「口令」与「密钥对」两种方式，所有通信均经加密，因此比传统的 Telnet / FTP 更安全。&lt;/p&gt;</description></item><item><title>实验三 Linux Shell 编程及Makefile实践</title><link>https://Mosfei.github.io/profile/posts/lab-3/</link><pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate><guid>https://Mosfei.github.io/profile/posts/lab-3/</guid><description>&lt;h2 id="实验三-linux-shell-编程及makefile实践"&gt;实验三 Linux Shell 编程及Makefile实践&lt;/h2&gt;
+&lt;h3 id="一实验目的"&gt;一、实验目的&lt;/h3&gt;
+&lt;p&gt;1、掌握在Linux下用vim编写Bash Shell 脚本的基本流程（新建、编辑、保存、赋予权限、运行）；&lt;/p&gt;
+&lt;p&gt;2、理解并运行Shell的条件半段（if/elif/else）与case语句；&lt;/p&gt;
+&lt;p&gt;3、掌握read读取键盘输入、date生成时间戳、文件与目录操作等常用语法；&lt;/p&gt;
+&lt;p&gt;4、学会把程序运行信息输出到屏幕并同时写入带日期的日志文件；&lt;/p&gt;
+&lt;p&gt;5、掌握for循环遍历命令行参数的方法；&lt;/p&gt;
+&lt;p&gt;6、培养脚本调试（bash -x）与打包交付的实验习惯。&lt;/p&gt;
+&lt;h3 id="二实验内容与步骤"&gt;二、实验内容与步骤&lt;/h3&gt;
+&lt;h4 id="一shell脚本编程"&gt;（一）Shell脚本编程&lt;/h4&gt;
+&lt;h5 id="1脚本1age_roomsh年龄分房"&gt;1、脚本1：age_room.sh（年龄分房）&lt;/h5&gt;
+&lt;p&gt;步骤1：创建并编写脚本&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;vim age_room.sh
+&lt;/code&gt;&lt;/pre&gt;&lt;!-- raw HTML omitted --&gt;
+&lt;p&gt;步骤2：编辑脚本内容如下&lt;/p&gt;
+&lt;pre tabindex="0"&gt;&lt;code&gt;#!/bin/bash
+# 功能：从键盘读取年龄，按年龄段分配到对应房间
+# 作者：实验三
+# 日期：2026 年 9 月
+clear
+echo &amp;#34;=====================================&amp;#34;
+echo &amp;#34; 欢迎使用年龄分房系统&amp;#34;
+echo &amp;#34;=====================================&amp;#34;
+read -p &amp;#34;Input your age！ &amp;#34; age
+# 判断年龄是否为正整数
+if ! [[&amp;#34;$age&amp;#34;=~^[0-9]+$]]; then
+echo &amp;#34;错误：请输入有效的数字！&amp;#34;
+exit 1
+fi
+if [ &amp;#34;$age&amp;#34; -ge 20 ] &amp;amp;&amp;amp; [ &amp;#34;$age&amp;#34; -le 29 ]; then
+echo &amp;#34;Please go to room 101！&amp;#34;
+elif [ &amp;#34;$age&amp;#34; -ge 30 ] &amp;amp;&amp;amp; [ &amp;#34;$age&amp;#34; -le 39 ]; then
+echo &amp;#34;Please go to room 201！&amp;#34;
+elif [ &amp;#34;$age&amp;#34; -ge 40 ] &amp;amp;&amp;amp; [ &amp;#34;$age&amp;#34; -le 49 ]; then
+echo &amp;#34;Please go to room 301！&amp;#34;
+elif [ &amp;#34;$age&amp;#34; -ge 50 ] &amp;amp;&amp;amp; [ &amp;#34;$age&amp;#34; -le 59 ]; then
+echo &amp;#34;Please go to room 401！&amp;#34;
+elif [ &amp;#34;$age&amp;#34; -ge 60 ] &amp;amp;&amp;amp; [ &amp;#34;$age&amp;#34; -le 69 ]; then
+echo &amp;#34;Please go to room 501！&amp;#34;
+else
+echo &amp;#34;Please wait at the door！&amp;#34;
+fi
+&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;&lt;img alt="image-20261124220017642" loading="lazy" src="c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124220017642.png"&gt;&lt;/p&gt;</description></item></channel></rss>

@@ -1,0 +1,253 @@
+<!doctype html><html lang=en dir=auto data-theme=auto><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1,shrink-to-fit=no"><meta name=robots content="index, follow"><title>Linux文件管理及文件过滤实践 | hmz的个人博客</title><meta name=keywords content="文件管理,命令行"><meta name=description content="实验二：Linux文件管理及文件过滤实践
+一、实验目的
+
+掌握 Linux 系统下的文件管理操作（创建、复制、移动、删除、链接等）；
+掌握 Vim 编辑器的基本使用方法（进入、编辑、保存、查找、替换等）；
+掌握 grep、sed、awk 等文本过滤器工具的基本用法；
+理解并运用正则表达式进行文本匹配以及管道；
+能够组合使用这些工具对文本文件进行查看、检索、过滤与统计。
+
+二、实验原理
+1. Vim 编辑器
+​	Vim 是 Vi 的增强版，采用「多模式」设计，核心模式包括：
+
+	
+			
+					模式
+					进入方式
+					主要用途
+			
+	
+	
+			
+					普通模式（Normal）
+					打开文件后默认 / 按 Esc
+					移动光标、删除、复制、粘贴、保存退出
+			
+			
+					插入模式（Insert）
+					普通模式按 i / a / o
+					输入文本
+			
+			
+					命令模式（Command-line）
+					普通模式按 : / / / ?
+					执行 :w 保存、:q 退出、/ 查找等
+			
+			
+					可视模式（Visual）
+					普通模式按 v / V
+					选中文本块进行批量操作
+			
+	
+
+2. 正则表达式（grep / sed / awk 的共同基础）
+
+	
+			
+					符号
+					含义
+					示例
+			
+	
+	
+			
+					^
+					行首匹配
+					^root
+			
+			
+					$
+					行尾匹配
+					bash$
+			
+			
+					.
+					任意单个字符
+					a.c
+			
+			
+					*
+					前一项重复 0 次以上
+					ab*
+			
+			
+					[]
+					字符集
+					[0-9]
+			
+			
+					\
+					转义字符
+					\.
+			
+			
+					+
+					重复 1 次以上（扩展）
+					a+
+			
+			
+					{n}
+					重复 n 次
+					[0-9]{3}
+			
+	
+
+3. grep（文本检索）
+​	grep 按行扫描文本，输出匹配（或不匹配）的行，适合「在文件中找内容」。"><meta name=author content><link rel=canonical href=https://Mosfei.github.io/profile/posts/lab-2/><link crossorigin=anonymous href=/profile/assets/css/stylesheet.95ae6e9689bd0037456375629f411acbf8ed76e0e9a7599900ad281f9526dee6.css integrity="sha256-la5ulom9ADdFY3Vin0Eay/jtduDpp1mZAK0oH5Um3uY=" rel="preload stylesheet" as=style><link rel=icon href=https://Mosfei.github.io/profile/favicon.ico><link rel=icon type=image/png sizes=16x16 href=https://Mosfei.github.io/profile/favicon-16x16.png><link rel=icon type=image/png sizes=32x32 href=https://Mosfei.github.io/profile/favicon-32x32.png><link rel=apple-touch-icon href=https://Mosfei.github.io/profile/apple-touch-icon.png><link rel=mask-icon href=https://Mosfei.github.io/profile/safari-pinned-tab.svg><meta name=theme-color content="#2e2e33"><meta name=msapplication-TileColor content="#2e2e33"><link rel=alternate hreflang=en href=https://Mosfei.github.io/profile/posts/lab-2/><noscript><style>#theme-toggle,.top-link{display:none}</style><style>@media(prefers-color-scheme:dark){:root{--theme:rgb(29, 30, 32);--entry:rgb(46, 46, 51);--primary:rgb(218, 218, 219);--secondary:rgb(155, 156, 157);--tertiary:rgb(65, 66, 68);--content:rgb(196, 196, 197);--code-block-bg:rgb(46, 46, 51);--code-bg:rgb(55, 56, 62);--border:rgb(51, 51, 51);color-scheme:dark}.list{background:var(--theme)}.toc{background:var(--entry)}}</style></noscript><script>localStorage.getItem("pref-theme")==="dark"?document.querySelector("html").dataset.theme="dark":localStorage.getItem("pref-theme")==="light"?document.querySelector("html").dataset.theme="light":window.matchMedia("(prefers-color-scheme: dark)").matches?document.querySelector("html").dataset.theme="dark":document.querySelector("html").dataset.theme="light"</script><meta property="og:url" content="https://Mosfei.github.io/profile/posts/lab-2/"><meta property="og:site_name" content="hmz的个人博客"><meta property="og:title" content="Linux文件管理及文件过滤实践"><meta property="og:description" content="实验二：Linux文件管理及文件过滤实践 一、实验目的 掌握 Linux 系统下的文件管理操作（创建、复制、移动、删除、链接等）； 掌握 Vim 编辑器的基本使用方法（进入、编辑、保存、查找、替换等）； 掌握 grep、sed、awk 等文本过滤器工具的基本用法； 理解并运用正则表达式进行文本匹配以及管道； 能够组合使用这些工具对文本文件进行查看、检索、过滤与统计。 二、实验原理 1. Vim 编辑器 ​	Vim 是 Vi 的增强版，采用「多模式」设计，核心模式包括：
+模式 进入方式 主要用途 普通模式（Normal） 打开文件后默认 / 按 Esc 移动光标、删除、复制、粘贴、保存退出 插入模式（Insert） 普通模式按 i / a / o 输入文本 命令模式（Command-line） 普通模式按 : / / / ? 执行 :w 保存、:q 退出、/ 查找等 可视模式（Visual） 普通模式按 v / V 选中文本块进行批量操作 2. 正则表达式（grep / sed / awk 的共同基础） 符号 含义 示例 ^ 行首匹配 ^root $ 行尾匹配 bash$ . 任意单个字符 a.c * 前一项重复 0 次以上 ab* [] 字符集 [0-9] \ 转义字符 \. + 重复 1 次以上（扩展） a+ {n} 重复 n 次 [0-9]{3} 3. grep（文本检索） ​	grep 按行扫描文本，输出匹配（或不匹配）的行，适合「在文件中找内容」。"><meta property="og:locale" content="zh_cn"><meta property="og:type" content="article"><meta property="article:section" content="posts"><meta property="article:published_time" content="2026-11-26T00:00:00+00:00"><meta property="article:modified_time" content="2026-11-26T00:00:00+00:00"><meta property="article:tag" content="文件管理"><meta property="article:tag" content="命令行"><meta name=twitter:card content="summary"><meta name=twitter:title content="Linux文件管理及文件过滤实践"><meta name=twitter:description content="实验二：Linux文件管理及文件过滤实践 一、实验目的 掌握 Linux 系统下的文件管理操作（创建、复制、移动、删除、链接等）； 掌握 Vim 编辑器的基本使用方法（进入、编辑、保存、查找、替换等）； 掌握 grep、sed、awk 等文本过滤器工具的基本用法； 理解并运用正则表达式进行文本匹配以及管道； 能够组合使用这些工具对文本文件进行查看、检索、过滤与统计。 二、实验原理 1. Vim 编辑器 ​	Vim 是 Vi 的增强版，采用「多模式」设计，核心模式包括：
+模式 进入方式 主要用途 普通模式（Normal） 打开文件后默认 / 按 Esc 移动光标、删除、复制、粘贴、保存退出 插入模式（Insert） 普通模式按 i / a / o 输入文本 命令模式（Command-line） 普通模式按 : / / / ? 执行 :w 保存、:q 退出、/ 查找等 可视模式（Visual） 普通模式按 v / V 选中文本块进行批量操作 2. 正则表达式（grep / sed / awk 的共同基础） 符号 含义 示例 ^ 行首匹配 ^root $ 行尾匹配 bash$ . 任意单个字符 a.c * 前一项重复 0 次以上 ab* [] 字符集 [0-9] \ 转义字符 \. + 重复 1 次以上（扩展） a+ {n} 重复 n 次 [0-9]{3} 3. grep（文本检索） ​	grep 按行扫描文本，输出匹配（或不匹配）的行，适合「在文件中找内容」。"><script type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Posts","item":"https://Mosfei.github.io/profile/posts/"},{"@type":"ListItem","position":2,"name":"Linux文件管理及文件过滤实践","item":"https://Mosfei.github.io/profile/posts/lab-2/"}]}</script><script type=application/ld+json>{"@context":"https://schema.org","@type":"BlogPosting","headline":"Linux文件管理及文件过滤实践","name":"Linux文件管理及文件过滤实践","description":"实验二：Linux文件管理及文件过滤实践 一、实验目的 掌握 Linux 系统下的文件管理操作（创建、复制、移动、删除、链接等）； 掌握 Vim 编辑器的基本使用方法（进入、编辑、保存、查找、替换等）； 掌握 grep、sed、awk 等文本过滤器工具的基本用法； 理解并运用正则表达式进行文本匹配以及管道； 能够组合使用这些工具对文本文件进行查看、检索、过滤与统计。 二、实验原理 1. Vim 编辑器 ​\tVim 是 Vi 的增强版，采用「多模式」设计，核心模式包括：\n模式 进入方式 主要用途 普通模式（Normal） 打开文件后默认 / 按 Esc 移动光标、删除、复制、粘贴、保存退出 插入模式（Insert） 普通模式按 i / a / o 输入文本 命令模式（Command-line） 普通模式按 : / / / ? 执行 :w 保存、:q 退出、/ 查找等 可视模式（Visual） 普通模式按 v / V 选中文本块进行批量操作 2. 正则表达式（grep / sed / awk 的共同基础） 符号 含义 示例 ^ 行首匹配 ^root $ 行尾匹配 bash$ . 任意单个字符 a.c * 前一项重复 0 次以上 ab* [] 字符集 [0-9] \\ 转义字符 \\. + 重复 1 次以上（扩展） a+ {n} 重复 n 次 [0-9]{3} 3. grep（文本检索） ​\tgrep 按行扫描文本，输出匹配（或不匹配）的行，适合「在文件中找内容」。\n","keywords":["文件管理","命令行"],"articleBody":"实验二：Linux文件管理及文件过滤实践 一、实验目的 掌握 Linux 系统下的文件管理操作（创建、复制、移动、删除、链接等）； 掌握 Vim 编辑器的基本使用方法（进入、编辑、保存、查找、替换等）； 掌握 grep、sed、awk 等文本过滤器工具的基本用法； 理解并运用正则表达式进行文本匹配以及管道； 能够组合使用这些工具对文本文件进行查看、检索、过滤与统计。 二、实验原理 1. Vim 编辑器 ​\tVim 是 Vi 的增强版，采用「多模式」设计，核心模式包括：\n模式 进入方式 主要用途 普通模式（Normal） 打开文件后默认 / 按 Esc 移动光标、删除、复制、粘贴、保存退出 插入模式（Insert） 普通模式按 i / a / o 输入文本 命令模式（Command-line） 普通模式按 : / / / ? 执行 :w 保存、:q 退出、/ 查找等 可视模式（Visual） 普通模式按 v / V 选中文本块进行批量操作 2. 正则表达式（grep / sed / awk 的共同基础） 符号 含义 示例 ^ 行首匹配 ^root $ 行尾匹配 bash$ . 任意单个字符 a.c * 前一项重复 0 次以上 ab* [] 字符集 [0-9] \\ 转义字符 \\. + 重复 1 次以上（扩展） a+ {n} 重复 n 次 [0-9]{3} 3. grep（文本检索） ​\tgrep 按行扫描文本，输出匹配（或不匹配）的行，适合「在文件中找内容」。\n4.sed（流编辑器） ​\tsed 按行读取、对每行施加编辑动作（如替换、删除、打印），适合「按规则批量改写文本」，常与管道配合对数据流进行处理。\n5. awk（报表生成器 / 字段处理器） ​\tawk 以「字段」为处理单位（默认按空白分隔为 $1、$2…$NF），擅长按列提取、条件过滤、数值统计，并以 BEGIN/END 块控制头尾输出，适合「结构化文本的统计分析」。\n三、实验仪器 图片中的表格内容提取如下：\n类别 名称 / 规格 说明 Linux 系统 实验一已安装好的虚拟机 直接复用 node1 / node2 终端 GNOME Terminal 或 SSH 客户端 用于输入命令 示例数据 自建文本文件（如 /etc/passwd 等） 用于练习过滤 编辑器 Vim 编辑文本文件 四、实验内容与操作 （一）文件管理操作 步骤1：目录与文件创建 # 进入用户主目录\rcd ~\r# 创建实验目录\rmkdir -p file_experiment/{dir1, dir2, dir3}\r# 切换到实验目录\rcd file_experiment\r# 查看目录结构\rls -R # 创建测试文件\rtouch file1.txt file2.txt file3.log\recho \"Hello Linux\" \u003e file1.txt # \u003e表示重定向符号，将内容导出到目标文件中\recho \"This is file2\" \u003e file2.txt\recho \"Error: test log\" \u003e file3.log\r# 查看文件内容\rcat file1.txt 步骤2：文件复制与移动 # 复制文件到子目录\rcp file1.txt dir1/\rcp file2.txt dir2/\r# 复制整个目录\rcp -r dir1 dir1_backup\r# 移动文件（重命名）\rmv file3.log dir3/error.log\r# 批量移动文件\rmv *.txt dir1/\r# 查看操作结果\rtree . # 若无 tree 命令，请执行 sudo apt install tree 步骤3：文件链接 # 创建硬链接\rln file1.txt hard_link_file1\r# 创建符号链接（软链接）\rln -s file1.txt soft_link_file1\r# 用 file 命令查看链接信息\rfile hard_link_file1\rfile soft_link_file1 （二）Vim编辑器练习 步骤4：使用Vim创建编辑文件 #使用Vim创建编辑文件\rvim student_scores.txt Vim操作流程：\n（1）按i进入插入模式；\n（2）输出一下内容\nzhang3 85 male ComputerScience\rli4 92 female Geomatics\rwang5 78 male Geology\rzhao6 65 female Surveying\rsun7 88 male ComputerScience （3）按Esc回到普通模式；\n（4）输入：wq保存退出\n# 再次打开文件练习\rvim student_scores.txt\r:set nu # 显示行号\r# 按 i 进入插入模式，追加一行自己信息；按 Esc 回到普通模式。\r/geology # 查找\"geology\"，普通模式输入 /计算机 回车，按 n 跳到下一个匹配；\r:s/geology/GEOLOGY/ # :s/旧/新/，替换当前行第一个匹配。\r#替换当前行，:%s/旧/新/g 替换整行，:%s/男/M/g 全文替换\r:%s/male/M/g # 全文替换\r:wq # 保存退出，:w 保存，:wq 或 ZZ 保存退出，:q! 不保存强制退出。 （三）文件过滤实践 步骤5：使用Vim追加更多数据 vim student_scores.txt\r# 在插入模式下追加以下内容：\rchen8 95 Male ComputerScience\rhuang9 70 Female Surveying\rlin10 82 Male Geology 步骤6：grep检索 #基础查找\r#grep 查找专业\rgrep ComputerScience student_scores.txt\r# grep 查找性别\rgrep Male student_scores.txt\r# 忽略大小写\rgrep -i \"geo\" student_scores.txt\r# 显示行号\rgrep -n female student_scores.txt\r# 反向匹配（不包含）\rgrep -v male student_scores.txt\r# 正则匹配：90 分以上\rgrep -E \"9[0-9]\" student_scores.txt\r# 统计匹配行数\rgrep -c Geology student_scores.txt\r# grep 递归目录查找关键字 ssh，\rgrep -rn \"ssh\" /etc/ # -n 表示显示行号 步骤7：sed流编辑 # sed 替换专业名称，替换并打印（不改原文件）\rsed 's/ComputerScience/CS/g' student_scores.txt\r# -i 直接修改原文件（建议先备份）\rsed -i 's/Male/Female/g' student_scores.txt\r# 直接修改并备份 student_scores.txt.bak，直接修改原文件，但在修改前自动备份\rsed -i.bak 's/ComputerScience/CS/g' student_scores.txt # 查看修改结果\rcat student_scores.txt\r# 删除第 3 行，'3d' 删除第 3 行（3 = 行号，d = delete）\rsed '3d' student_scores.txt\r# 打印 2-4 行\rsed -n '2,4p' student_scores.txt\r# 删除含\"Geology\"的行\rsed '/Geology/d' student_scores.txt 步骤8：awk字段处理 # 打印指定字段（姓名、分数）\rawk '{print $1, $2}' student_scores.txt\r# 条件过滤：分数\u003e80\rawk '$2\u003e80 {print $1, $2}' student_scores.txt\r# 统计总分和平均分\rawk '{sum+=$2} END {printf \"总分: %2f, 平均分: %.2f\\n\", sum, sum/NR}' student_scores.txt\r# 分组统计（按专业）\rawk '{\rsum[$4]+=$2;\rcount[$4]++\r}\rEND {\rfor(i in sum) printf \"%s: 人数=%d, 平均分=%.2f\\n\", i, count[i], sum[i]/count[i]\r}' student_scores.txt\r# 首行或分数\u003e85\rawk 'NR==1 || $2\u003e85 {print}' demo.txt # -F 指定分隔符（处理 passwd）\rawk -F: '{print $1}' /etc/passwd\r#统计专业出现次数|表示管道，sort 表示排序，uniq 表示去重\rawk '{print $4}' student_scores.txt | sort | uniq -c 步骤9：管道组合 # 分组统计（按专业）\rawk '{sum[$4]+=$2; count[$4]++} END {for(i in sum) printf \"%s: 人数=%d, 平均分=%.2f\\n\", i, count[i], sum[i]/count[i]}' student_scores.txt\r# 组合 1：先过滤再取列\rgrep ComputerScience student_scores.txt | awk '{print $1, $2}'\r# 组合 2：排序取前 3\rcat student_scores.txt | sort -k2 -n | tail -3\r# 组合 3：统计各专业人数\rawk '{print $4}' student_scores.txt | sort | uniq -c\r# 组合 4：awk 过滤后 sed 改写\rawk '$2\u003e80' student_scores.txt | sed 's/ComputerScience/CS/g'\r# 重定向到文件\rgrep -E \"8[0-9]|9[0-9]\" student_scores.txt \u003e high_scores.txt\rcat high_scores.txt # 显示内容 五、思考题 1. grep、sed、awk 三者可以互相替代吗？三者各自的侧重点是什么？请各举一个最适合用它而不是另外两个的场景。\n答案：不能完全互相替代。 虽然它们都支持正则表达式，且经常配合管道使用，但它们的设计初衷和核心处理单位完全不同。\ngrep（侧重：按行查找/过滤） 侧重点：快速的文本搜索工具。它只关心某一行是否包含目标字符串，不做复杂的字段处理或修改。 最适合的场景：在成百上千个日志文件中，快速找出所有包含 \"Error\" 的行。 （理由：它找得最快，用 sed 或 awk 过滤纯文本都会显得杀鸡用牛刀且命令更长） sed（侧重：按行进行流式编辑/替换） 侧重点：非交互式的“流编辑器”。它擅长对文本进行定向的修改、删除、插入，特别是批量替换。 最适合的场景：将代码库中所有的 http:// 批量替换为 https://。 （理由：sed -i 's/http:/https:/g' \\*.txt 一行命令搞定，用 awk 写替换极其繁琐，grep 则根本没有修改功能） awk（侧重：按列提取/格式化与数据统计） 侧重点：强大的“报表生成器”和编程语言。它默认以空格/制表符为分隔符，擅长处理结构化的表格数据，支持数学运算和条件控制。 最适合的场景：分析服务器访问日志，提取第 1 列（IP）和第 9 列（状态码），并计算所有状态码为 200 的请求的平均响应时间。 2. Vim 的「普通模式」和「插入模式」为什么要分开设计？直接像记事本一样输入有什么问题？\n答案： Vim 分离设计是为了实现**“纯键盘操作，手不离主键盘区”**，从而实现极高的编辑效率。\n像记事本一样输入的问题：传统记事本中，键盘按键只能用来“打字”，如果想复制、删除多行、跳转文件头尾，必须频繁使用鼠标去点菜单，或者按方向键和组合键（如 Ctrl+C、Ctrl+V），非常低效。 Vim 分开设计的优势：在普通模式下，每一个字母键都是强大的编辑命令（如 dd 删行、yy 复制、x 删字、G 跳到底部）。这种设计让熟练者的双手完全不需要离开键盘去摸鼠标，实现了“思维有多快，编辑就有多快”。只有在需要打字时，才进入插入模式。 3. 如何使用一个命令统计 /etc/passwd 文件中各 shell 类型的使用次数？\n答案： 使用 awk 结合 sort 和 uniq 命令，通过管道组合即可完成。\nawk -F: '{print $7}' /etc/passwd | sort | uniq -c 原理解析：\n/etc/passwd 文件的内容是用冒号 : 分隔的。 awk -F: 指定以冒号为分隔符。 {print $7} 打印第 7 列，也就是用户的 shell 类型（如 /bin/bash、/sbin/nologin）。 sort 把相同的 shell 类型排在一起。 uniq -c 去重并统计出现次数（Count）。 4. 硬链接和软链接的区别是什么？各有什么优缺点？\n答案：\n特性 硬链接 (Hard Link) 软链接 (Soft Link / 符号链接) 本质 同一个文件在磁盘上的不同名字（指向同一个 inode 节点）。 类似于 Windows 的快捷方式，是一个单独的文件，里面存着目标文件的路径。 跨分区 不能跨文件系统（分区）创建。 可以跨文件系统创建。 目录 不能对目录创建（防死循环）。 可以对目录或文件创建。 删除原文件 原文件删除，硬链接依然可用（数据还在，直到所有硬链接被删）。 原文件删除，软链接失效（变成死链接/红字闪烁）。 文件大小 和原文件一样大（因为本质上就是同一个文件）。 很小（仅包含目标文件路径的字符数）。 优点 安全（防误删）、读写速度极快（无需解析路径）。 灵活（可跨分区、可链接目录），能节省大量磁盘空间（适合做大文件或目录的快捷入口）。 缺点 不灵活，不能跨分区，不能链接目录。 一旦原文件被移动或删除，链接就会断裂失效。 ","wordCount":"741","inLanguage":"en","datePublished":"2026-11-26T00:00:00Z","dateModified":"2026-11-26T00:00:00Z","mainEntityOfPage":{"@type":"WebPage","@id":"https://Mosfei.github.io/profile/posts/lab-2/"},"publisher":{"@type":"Organization","name":"hmz的个人博客","logo":{"@type":"ImageObject","url":"https://Mosfei.github.io/profile/favicon.ico"}}}</script></head><body id=top><header class=header><nav class=header-nav><div class=logo><a href=https://Mosfei.github.io/profile/ accesskey=h title="hmz的个人博客 (Alt + H)">hmz的个人博客</a><div class=logo-switches><button id=theme-toggle class=theme-toggle accesskey=t title="(Alt + T)" aria-label="Toggle theme">
+<svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+<svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button></div></div><ul id=menu class=menu><li><a href=https://Mosfei.github.io/profile/ title=首页><span>首页</span></a></li><li><a href=https://Mosfei.github.io/profile/about/ title=关于><span>关于</span></a></li><li><a href=https://Mosfei.github.io/profile/tags/ title=标签><span>标签</span></a></li><li><a href=https://Mosfei.github.io/profile/categories/ title=分类><span>分类</span></a></li><li><a href=https://Mosfei.github.io/profile/archives/ title=归档><span>归档</span></a></li><li><a href=https://Mosfei.github.io/profile/search/ title="搜索 (Alt + /)" accesskey=/><span>搜索</span></a></li></ul></nav></header><main class=main><article class=post-single><header class=post-header><nav class=breadcrumbs role=navigation aria-label=Breadcrumb><a href=/profile/>Home</a>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"><polyline points="9 18 15 12 9 6"/></svg>
+<a href=/profile/posts/>Posts</a>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"><polyline points="9 18 15 12 9 6"/></svg></nav><h1 class="post-title entry-hint-parent">Linux文件管理及文件过滤实践</h1><div class=post-meta><span title=2026-11-26T00:00:00+00:00>November 26, 2026</span>&nbsp;·&nbsp;<span>4 min</span></div></header><details class=toc><summary accesskey=c title="(Alt + C)"><span class=title>Table of Contents</span></summary><div class=inner><ul><li><a href=#%e5%ae%9e%e9%aa%8c%e4%ba%8clinux%e6%96%87%e4%bb%b6%e7%ae%a1%e7%90%86%e5%8f%8a%e6%96%87%e4%bb%b6%e8%bf%87%e6%bb%a4%e5%ae%9e%e8%b7%b5 aria-label=实验二：Linux文件管理及文件过滤实践>实验二：Linux文件管理及文件过滤实践</a><ul><li><a href=#%e4%b8%80%e5%ae%9e%e9%aa%8c%e7%9b%ae%e7%9a%84 aria-label=一、实验目的>一、实验目的</a></li><li><a href=#%e4%ba%8c%e5%ae%9e%e9%aa%8c%e5%8e%9f%e7%90%86 aria-label=二、实验原理>二、实验原理</a><ul><li><a href=#1-vim-%e7%bc%96%e8%be%91%e5%99%a8 aria-label="1. Vim 编辑器">1. Vim 编辑器</a></li><li><a href=#2-%e6%ad%a3%e5%88%99%e8%a1%a8%e8%be%be%e5%bc%8fgrep--sed--awk-%e7%9a%84%e5%85%b1%e5%90%8c%e5%9f%ba%e7%a1%80 aria-label="2. 正则表达式（grep / sed / awk 的共同基础）">2. 正则表达式（grep / sed / awk 的共同基础）</a></li><li><a href=#3-grep%e6%96%87%e6%9c%ac%e6%a3%80%e7%b4%a2 aria-label="3. grep（文本检索）">3. grep（文本检索）</a></li><li><a href=#4sed%e6%b5%81%e7%bc%96%e8%be%91%e5%99%a8 aria-label=4.sed（流编辑器）>4.sed（流编辑器）</a></li><li><a href=#5-awk%e6%8a%a5%e8%a1%a8%e7%94%9f%e6%88%90%e5%99%a8--%e5%ad%97%e6%ae%b5%e5%a4%84%e7%90%86%e5%99%a8 aria-label="5. awk（报表生成器 / 字段处理器）">5. awk（报表生成器 / 字段处理器）</a></li></ul></li><li><a href=#%e4%b8%89%e5%ae%9e%e9%aa%8c%e4%bb%aa%e5%99%a8 aria-label=三、实验仪器>三、实验仪器</a></li><li><a href=#%e5%9b%9b%e5%ae%9e%e9%aa%8c%e5%86%85%e5%ae%b9%e4%b8%8e%e6%93%8d%e4%bd%9c aria-label=四、实验内容与操作>四、实验内容与操作</a><ul><li><a href=#%e4%b8%80%e6%96%87%e4%bb%b6%e7%ae%a1%e7%90%86%e6%93%8d%e4%bd%9c aria-label=（一）文件管理操作>（一）文件管理操作</a><ul><li><a href=#%e6%ad%a5%e9%aa%a41%e7%9b%ae%e5%bd%95%e4%b8%8e%e6%96%87%e4%bb%b6%e5%88%9b%e5%bb%ba aria-label=步骤1：目录与文件创建>步骤1：目录与文件创建</a></li><li><a href=#%e6%ad%a5%e9%aa%a42%e6%96%87%e4%bb%b6%e5%a4%8d%e5%88%b6%e4%b8%8e%e7%a7%bb%e5%8a%a8 aria-label=步骤2：文件复制与移动>步骤2：文件复制与移动</a></li><li><a href=#%e6%ad%a5%e9%aa%a43%e6%96%87%e4%bb%b6%e9%93%be%e6%8e%a5 aria-label=步骤3：文件链接>步骤3：文件链接</a></li></ul></li><li><a href=#%e4%ba%8cvim%e7%bc%96%e8%be%91%e5%99%a8%e7%bb%83%e4%b9%a0 aria-label=（二）Vim编辑器练习>（二）Vim编辑器练习</a><ul><li><a href=#%e6%ad%a5%e9%aa%a44%e4%bd%bf%e7%94%a8vim%e5%88%9b%e5%bb%ba%e7%bc%96%e8%be%91%e6%96%87%e4%bb%b6 aria-label=步骤4：使用Vim创建编辑文件>步骤4：使用Vim创建编辑文件</a></li></ul></li><li><a href=#%e4%b8%89%e6%96%87%e4%bb%b6%e8%bf%87%e6%bb%a4%e5%ae%9e%e8%b7%b5 aria-label=（三）文件过滤实践>（三）文件过滤实践</a><ul><li><a href=#%e6%ad%a5%e9%aa%a45%e4%bd%bf%e7%94%a8vim%e8%bf%bd%e5%8a%a0%e6%9b%b4%e5%a4%9a%e6%95%b0%e6%8d%ae aria-label=步骤5：使用Vim追加更多数据>步骤5：使用Vim追加更多数据</a></li><li><a href=#%e6%ad%a5%e9%aa%a46grep%e6%a3%80%e7%b4%a2 aria-label=步骤6：grep检索>步骤6：grep检索</a></li><li><a href=#%e6%ad%a5%e9%aa%a47sed%e6%b5%81%e7%bc%96%e8%be%91 aria-label=步骤7：sed流编辑>步骤7：sed流编辑</a></li><li><a href=#%e6%ad%a5%e9%aa%a48awk%e5%ad%97%e6%ae%b5%e5%a4%84%e7%90%86 aria-label=步骤8：awk字段处理>步骤8：awk字段处理</a></li><li><a href=#%e6%ad%a5%e9%aa%a49%e7%ae%a1%e9%81%93%e7%bb%84%e5%90%88 aria-label=步骤9：管道组合>步骤9：管道组合</a></li></ul></li></ul></li><li><a href=#%e4%ba%94%e6%80%9d%e8%80%83%e9%a2%98 aria-label=五、思考题>五、思考题</a></li></ul></li></ul></div></details><div class="post-content md-content"><h2 id=实验二linux文件管理及文件过滤实践>实验二：Linux文件管理及文件过滤实践<a hidden class=anchor aria-hidden=true href=#实验二linux文件管理及文件过滤实践>#</a></h2><h3 id=一实验目的>一、实验目的<a hidden class=anchor aria-hidden=true href=#一实验目的>#</a></h3><ul><li>掌握 Linux 系统下的文件管理操作（创建、复制、移动、删除、链接等）；</li><li>掌握 Vim 编辑器的基本使用方法（进入、编辑、保存、查找、替换等）；</li><li>掌握 grep、sed、awk 等文本过滤器工具的基本用法；</li><li>理解并运用正则表达式进行文本匹配以及管道；</li><li>能够组合使用这些工具对文本文件进行查看、检索、过滤与统计。</li></ul><h3 id=二实验原理>二、实验原理<a hidden class=anchor aria-hidden=true href=#二实验原理>#</a></h3><h4 id=1-vim-编辑器>1. Vim 编辑器<a hidden class=anchor aria-hidden=true href=#1-vim-编辑器>#</a></h4><p>​ Vim 是 Vi 的增强版，采用「多模式」设计，核心模式包括：</p><table><thead><tr><th style=text-align:center>模式</th><th style=text-align:center>进入方式</th><th style=text-align:center>主要用途</th></tr></thead><tbody><tr><td style=text-align:center>普通模式（Normal）</td><td style=text-align:center>打开文件后默认 / 按 Esc</td><td style=text-align:center>移动光标、删除、复制、粘贴、保存退出</td></tr><tr><td style=text-align:center>插入模式（Insert）</td><td style=text-align:center>普通模式按 <code>i</code> / <code>a</code> / <code>o</code></td><td style=text-align:center>输入文本</td></tr><tr><td style=text-align:center>命令模式（Command-line）</td><td style=text-align:center>普通模式按 <code>:</code> / <code>/</code> / <code>?</code></td><td style=text-align:center>执行 <code>:w</code> 保存、<code>:q</code> 退出、<code>/</code> 查找等</td></tr><tr><td style=text-align:center>可视模式（Visual）</td><td style=text-align:center>普通模式按 <code>v</code> / <code>V</code></td><td style=text-align:center>选中文本块进行批量操作</td></tr></tbody></table><h4 id=2-正则表达式grep--sed--awk-的共同基础>2. 正则表达式（grep / sed / awk 的共同基础）<a hidden class=anchor aria-hidden=true href=#2-正则表达式grep--sed--awk-的共同基础>#</a></h4><table><thead><tr><th style=text-align:center>符号</th><th style=text-align:center>含义</th><th style=text-align:center>示例</th></tr></thead><tbody><tr><td style=text-align:center><code>^</code></td><td style=text-align:center>行首匹配</td><td style=text-align:center><code>^root</code></td></tr><tr><td style=text-align:center><code>$</code></td><td style=text-align:center>行尾匹配</td><td style=text-align:center><code>bash$</code></td></tr><tr><td style=text-align:center><code>.</code></td><td style=text-align:center>任意单个字符</td><td style=text-align:center><code>a.c</code></td></tr><tr><td style=text-align:center><code>*</code></td><td style=text-align:center>前一项重复 0 次以上</td><td style=text-align:center><code>ab*</code></td></tr><tr><td style=text-align:center><code>[]</code></td><td style=text-align:center>字符集</td><td style=text-align:center><code>[0-9]</code></td></tr><tr><td style=text-align:center><code>\</code></td><td style=text-align:center>转义字符</td><td style=text-align:center><code>\.</code></td></tr><tr><td style=text-align:center><code>+</code></td><td style=text-align:center>重复 1 次以上（扩展）</td><td style=text-align:center><code>a+</code></td></tr><tr><td style=text-align:center><code>{n}</code></td><td style=text-align:center>重复 n 次</td><td style=text-align:center><code>[0-9]{3}</code></td></tr></tbody></table><h4 id=3-grep文本检索>3. grep（文本检索）<a hidden class=anchor aria-hidden=true href=#3-grep文本检索>#</a></h4><p>​ grep 按行扫描文本，输出匹配（或不匹配）的行，适合「在文件中找内容」。</p><h4 id=4sed流编辑器>4.sed（流编辑器）<a hidden class=anchor aria-hidden=true href=#4sed流编辑器>#</a></h4><p>​ sed 按行读取、对每行施加编辑动作（如替换、删除、打印），适合「按规则批量改写文本」，常与管道配合对数据流进行处理。</p><h4 id=5-awk报表生成器--字段处理器>5. awk（报表生成器 / 字段处理器）<a hidden class=anchor aria-hidden=true href=#5-awk报表生成器--字段处理器>#</a></h4><p>​ awk 以「字段」为处理单位（默认按空白分隔为 $1、$2&mldr;$NF），擅长按列提取、条件过滤、数值统计，并以 BEGIN/END 块控制头尾输出，适合「结构化文本的统计分析」。</p><h3 id=三实验仪器>三、实验仪器<a hidden class=anchor aria-hidden=true href=#三实验仪器>#</a></h3><p>图片中的表格内容提取如下：</p><table><thead><tr><th style=text-align:center>类别</th><th style=text-align:center>名称 / 规格</th><th style=text-align:center>说明</th></tr></thead><tbody><tr><td style=text-align:center>Linux 系统</td><td style=text-align:center>实验一已安装好的虚拟机</td><td style=text-align:center>直接复用 node1 / node2</td></tr><tr><td style=text-align:center>终端</td><td style=text-align:center>GNOME Terminal 或 SSH 客户端</td><td style=text-align:center>用于输入命令</td></tr><tr><td style=text-align:center>示例数据</td><td style=text-align:center>自建文本文件（如 /etc/passwd 等）</td><td style=text-align:center>用于练习过滤</td></tr><tr><td style=text-align:center>编辑器</td><td style=text-align:center>Vim</td><td style=text-align:center>编辑文本文件</td></tr></tbody></table><h3 id=四实验内容与操作>四、实验内容与操作<a hidden class=anchor aria-hidden=true href=#四实验内容与操作>#</a></h3><h4 id=一文件管理操作>（一）文件管理操作<a hidden class=anchor aria-hidden=true href=#一文件管理操作>#</a></h4><h5 id=步骤1目录与文件创建>步骤1：目录与文件创建<a hidden class=anchor aria-hidden=true href=#步骤1目录与文件创建>#</a></h5><pre tabindex=0><code># 进入用户主目录
+cd ~
+# 创建实验目录
+mkdir -p file_experiment/{dir1, dir2, dir3}
+# 切换到实验目录
+cd file_experiment
+# 查看目录结构
+ls -R
+</code></pre><p><img alt=image-20261125130304763 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125130304763.png></p><pre tabindex=0><code># 创建测试文件
+touch file1.txt file2.txt file3.log
+echo &#34;Hello Linux&#34; &gt; file1.txt  # &gt;表示重定向符号，将内容导出到目标文件中
+echo &#34;This is file2&#34; &gt; file2.txt
+echo &#34;Error: test log&#34; &gt; file3.log
+# 查看文件内容
+cat file1.txt
+</code></pre><p><img alt=image-20261125130402447 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125130402447.png></p><h5 id=步骤2文件复制与移动>步骤2：文件复制与移动<a hidden class=anchor aria-hidden=true href=#步骤2文件复制与移动>#</a></h5><pre tabindex=0><code># 复制文件到子目录
+cp file1.txt dir1/
+cp file2.txt dir2/
+# 复制整个目录
+cp -r dir1 dir1_backup
+# 移动文件（重命名）
+mv file3.log dir3/error.log
+# 批量移动文件
+mv *.txt dir1/
+# 查看操作结果
+tree .  # 若无 tree 命令，请执行 sudo apt install tree
+</code></pre><p><img alt=image-20261125130551929 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125130551929.png></p><h5 id=步骤3文件链接>步骤3：文件链接<a hidden class=anchor aria-hidden=true href=#步骤3文件链接>#</a></h5><pre tabindex=0><code># 创建硬链接
+ln file1.txt hard_link_file1
+# 创建符号链接（软链接）
+ln -s file1.txt soft_link_file1
+# 用 file 命令查看链接信息
+file hard_link_file1
+file soft_link_file1
+</code></pre><p><img alt=image-20261125130805810 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125130805810.png></p><h4 id=二vim编辑器练习>（二）Vim编辑器练习<a hidden class=anchor aria-hidden=true href=#二vim编辑器练习>#</a></h4><h5 id=步骤4使用vim创建编辑文件>步骤4：使用Vim创建编辑文件<a hidden class=anchor aria-hidden=true href=#步骤4使用vim创建编辑文件>#</a></h5><pre tabindex=0><code>#使用Vim创建编辑文件
+vim student_scores.txt
+</code></pre><p><strong>Vim操作流程：</strong></p><p>（1）按<code>i</code>进入插入模式；</p><p>（2）输出一下内容</p><pre tabindex=0><code>zhang3 85 male ComputerScience
+li4 92 female Geomatics
+wang5 78 male Geology
+zhao6 65 female Surveying
+sun7 88 male ComputerScience
+</code></pre><p><img alt=image-20261125131320075 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125131320075.png></p><p><img alt=image-20261125131328772 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125131328772.png></p><p>（3）按Esc回到普通模式；</p><p>（4）输入：wq保存退出</p><pre tabindex=0><code># 再次打开文件练习
+vim student_scores.txt
+:set nu # 显示行号
+# 按 i 进入插入模式，追加一行自己信息；按 Esc 回到普通模式。
+/geology # 查找&#34;geology&#34;，普通模式输入 /计算机 回车，按 n 跳到下一个匹配；
+:s/geology/GEOLOGY/  # :s/旧/新/，替换当前行第一个匹配。
+                     #替换当前行，:%s/旧/新/g 替换整行，:%s/男/M/g 全文替换
+:%s/male/M/g  # 全文替换
+:wq # 保存退出，:w 保存，:wq 或 ZZ 保存退出，:q! 不保存强制退出。
+</code></pre><p><img alt=image-20261125200513673 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125200513673.png></p><p><img alt=image-20261125200945014 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125200945014.png></p><p><img alt=image-20261125201101963 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125201101963.png></p><p><img alt=image-20261125201206090 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125201206090.png></p><p><img alt=image-20261125203234962 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125203234962.png></p><p><img alt=image-20261125203245272 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125203245272.png></p><h4 id=三文件过滤实践>（三）文件过滤实践<a hidden class=anchor aria-hidden=true href=#三文件过滤实践>#</a></h4><h5 id=步骤5使用vim追加更多数据>步骤5：使用Vim追加更多数据<a hidden class=anchor aria-hidden=true href=#步骤5使用vim追加更多数据>#</a></h5><pre tabindex=0><code>vim student_scores.txt
+# 在插入模式下追加以下内容：
+chen8 95 Male ComputerScience
+huang9 70 Female Surveying
+lin10 82 Male Geology
+</code></pre><p><img alt=image-20261125203750470 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125203750470.png></p><h5 id=步骤6grep检索>步骤6：grep检索<a hidden class=anchor aria-hidden=true href=#步骤6grep检索>#</a></h5><pre tabindex=0><code>#基础查找
+#grep 查找专业
+grep ComputerScience student_scores.txt
+
+# grep 查找性别
+grep Male student_scores.txt
+
+# 忽略大小写
+grep -i &#34;geo&#34; student_scores.txt
+
+# 显示行号
+grep -n female student_scores.txt
+
+# 反向匹配（不包含）
+grep -v male student_scores.txt
+
+# 正则匹配：90 分以上
+grep -E &#34;9[0-9]&#34; student_scores.txt
+
+# 统计匹配行数
+grep -c Geology student_scores.txt
+
+# grep 递归目录查找关键字 ssh，
+grep -rn &#34;ssh&#34; /etc/    # -n 表示显示行号
+</code></pre><p><img alt=image-20261125204046122 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125204046122.png></p><h5 id=步骤7sed流编辑>步骤7：sed流编辑<a hidden class=anchor aria-hidden=true href=#步骤7sed流编辑>#</a></h5><pre tabindex=0><code># sed 替换专业名称，替换并打印（不改原文件）
+sed &#39;s/ComputerScience/CS/g&#39; student_scores.txt
+
+# -i 直接修改原文件（建议先备份）
+sed -i &#39;s/Male/Female/g&#39; student_scores.txt
+
+# 直接修改并备份 student_scores.txt.bak，直接修改原文件，但在修改前自动备份
+sed -i.bak &#39;s/ComputerScience/CS/g&#39; student_scores.txt
+</code></pre><p><img alt=image-20261125204238261 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125204238261.png></p><pre tabindex=0><code># 查看修改结果
+cat student_scores.txt
+
+# 删除第 3 行，&#39;3d&#39; 删除第 3 行（3 = 行号，d = delete）
+sed &#39;3d&#39; student_scores.txt
+
+# 打印 2-4 行
+sed -n &#39;2,4p&#39; student_scores.txt
+
+# 删除含&#34;Geology&#34;的行
+sed &#39;/Geology/d&#39; student_scores.txt
+</code></pre><p><img alt=image-20261125204346087 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125204346087.png></p><h5 id=步骤8awk字段处理>步骤8：awk字段处理<a hidden class=anchor aria-hidden=true href=#步骤8awk字段处理>#</a></h5><pre tabindex=0><code># 打印指定字段（姓名、分数）
+awk &#39;{print $1, $2}&#39; student_scores.txt
+
+# 条件过滤：分数&gt;80
+awk &#39;$2&gt;80 {print $1, $2}&#39; student_scores.txt
+
+# 统计总分和平均分
+awk &#39;{sum+=$2} END {printf &#34;总分: %2f, 平均分: %.2f\n&#34;, sum, sum/NR}&#39; student_scores.txt
+
+# 分组统计（按专业）
+awk &#39;{
+    sum[$4]+=$2;
+    count[$4]++
+}
+END {
+    for(i in sum) printf &#34;%s: 人数=%d, 平均分=%.2f\n&#34;, i, count[i], sum[i]/count[i]
+}&#39; student_scores.txt
+
+# 首行或分数&gt;85
+awk &#39;NR==1 || $2&gt;85 {print}&#39; demo.txt
+</code></pre><p><img alt=image-20261125204719468 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125204719468.png></p><pre tabindex=0><code># -F 指定分隔符（处理 passwd）
+awk -F: &#39;{print $1}&#39; /etc/passwd
+
+#统计专业出现次数|表示管道，sort 表示排序，uniq 表示去重
+awk &#39;{print $4}&#39; student_scores.txt | sort | uniq -c
+</code></pre><p><img alt=image-20261125204805087 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125204805087.png></p><p><img alt=image-20261125204819648 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125204819648.png></p><h5 id=步骤9管道组合>步骤9：管道组合<a hidden class=anchor aria-hidden=true href=#步骤9管道组合>#</a></h5><pre tabindex=0><code># 分组统计（按专业）
+awk &#39;{sum[$4]+=$2; count[$4]++} END {for(i in sum) printf &#34;%s: 人数=%d, 平均分=%.2f\n&#34;, i, count[i], sum[i]/count[i]}&#39; student_scores.txt
+
+# 组合 1：先过滤再取列
+grep ComputerScience student_scores.txt | awk &#39;{print $1, $2}&#39;
+
+# 组合 2：排序取前 3
+cat student_scores.txt | sort -k2 -n | tail -3
+
+# 组合 3：统计各专业人数
+awk &#39;{print $4}&#39; student_scores.txt | sort | uniq -c
+
+# 组合 4：awk 过滤后 sed 改写
+awk &#39;$2&gt;80&#39; student_scores.txt | sed &#39;s/ComputerScience/CS/g&#39;
+
+# 重定向到文件
+grep -E &#34;8[0-9]|9[0-9]&#34; student_scores.txt &gt; high_scores.txt
+cat high_scores.txt # 显示内容
+</code></pre><h3 id=五思考题>五、思考题<a hidden class=anchor aria-hidden=true href=#五思考题>#</a></h3><p><strong>1. grep、sed、awk 三者可以互相替代吗？三者各自的侧重点是什么？请各举一个最适合用它而不是另外两个的场景。</strong></p><p><strong>答案：不能完全互相替代。</strong>
+虽然它们都支持正则表达式，且经常配合管道使用，但它们的设计初衷和核心处理单位完全不同。</p><ul><li><strong>grep（侧重：按行查找/过滤）</strong><ul><li><strong>侧重点</strong>：快速的文本搜索工具。它只关心某一行是否包含目标字符串，不做复杂的字段处理或修改。</li><li><strong>最适合的场景</strong>：在成百上千个日志文件中，快速找出所有包含 <code>"Error"</code> 的行。</li><li><em>（理由：它找得最快，用 sed 或 awk 过滤纯文本都会显得杀鸡用牛刀且命令更长）</em></li></ul></li><li><strong>sed（侧重：按行进行流式编辑/替换）</strong><ul><li><strong>侧重点</strong>：非交互式的“流编辑器”。它擅长对文本进行定向的修改、删除、插入，特别是批量替换。</li><li><strong>最适合的场景</strong>：将代码库中所有的 <code>http://</code> 批量替换为 <code>https://</code>。</li><li><em>（理由：<code>sed -i 's/http:/https:/g' \*.txt</code> 一行命令搞定，用 awk 写替换极其繁琐，grep 则根本没有修改功能）</em></li></ul></li><li><strong>awk（侧重：按列提取/格式化与数据统计）</strong><ul><li><strong>侧重点</strong>：强大的“报表生成器”和编程语言。它默认以空格/制表符为分隔符，擅长处理结构化的表格数据，支持数学运算和条件控制。</li><li><strong>最适合的场景</strong>：分析服务器访问日志，提取第 1 列（IP）和第 9 列（状态码），并计算所有状态码为 200 的请求的平均响应时间。</li></ul></li></ul><p><strong>2. Vim 的「普通模式」和「插入模式」为什么要分开设计？直接像记事本一样输入有什么问题？</strong></p><p><strong>答案：</strong>
+Vim 分离设计是为了实现**“纯键盘操作，手不离主键盘区”**，从而实现极高的编辑效率。</p><ul><li><strong>像记事本一样输入的问题</strong>：传统记事本中，键盘按键只能用来“打字”，如果想复制、删除多行、跳转文件头尾，必须频繁使用鼠标去点菜单，或者按方向键和组合键（如 Ctrl+C、Ctrl+V），非常低效。</li><li><strong>Vim 分开设计的优势</strong>：在普通模式下，<strong>每一个字母键都是强大的编辑命令</strong>（如 <code>dd</code> 删行、<code>yy</code> 复制、<code>x</code> 删字、<code>G</code> 跳到底部）。这种设计让熟练者的双手完全不需要离开键盘去摸鼠标，实现了“思维有多快，编辑就有多快”。只有在需要打字时，才进入插入模式。</li></ul><p><strong>3. 如何使用一个命令统计 <code>/etc/passwd</code> 文件中各 shell 类型的使用次数？</strong></p><p><strong>答案：</strong>
+使用 <code>awk</code> 结合 <code>sort</code> 和 <code>uniq</code> 命令，通过管道组合即可完成。</p><pre tabindex=0><code>awk -F: &#39;{print $7}&#39; /etc/passwd | sort | uniq -c
+</code></pre><p><strong>原理解析：</strong></p><ol><li><code>/etc/passwd</code> 文件的内容是用冒号 <code>:</code> 分隔的。</li><li><code>awk -F:</code> 指定以冒号为分隔符。</li><li><code>{print $7}</code> 打印第 7 列，也就是用户的 shell 类型（如 <code>/bin/bash</code>、<code>/sbin/nologin</code>）。</li><li><code>sort</code> 把相同的 shell 类型排在一起。</li><li><code>uniq -c</code> 去重并统计出现次数（Count）。</li></ol><p><strong>4. 硬链接和软链接的区别是什么？各有什么优缺点？</strong></p><p><strong>答案：</strong></p><table><thead><tr><th style=text-align:center>特性</th><th style=text-align:center>硬链接 (Hard Link)</th><th style=text-align:center>软链接 (Soft Link / 符号链接)</th></tr></thead><tbody><tr><td style=text-align:center><strong>本质</strong></td><td style=text-align:center>同一个文件在磁盘上的不同名字（指向同一个 inode 节点）。</td><td style=text-align:center>类似于 Windows 的快捷方式，是一个单独的文件，里面存着目标文件的路径。</td></tr><tr><td style=text-align:center><strong>跨分区</strong></td><td style=text-align:center><strong>不能</strong>跨文件系统（分区）创建。</td><td style=text-align:center><strong>可以</strong>跨文件系统创建。</td></tr><tr><td style=text-align:center><strong>目录</strong></td><td style=text-align:center><strong>不能</strong>对目录创建（防死循环）。</td><td style=text-align:center><strong>可以</strong>对目录或文件创建。</td></tr><tr><td style=text-align:center><strong>删除原文件</strong></td><td style=text-align:center>原文件删除，硬链接<strong>依然可用</strong>（数据还在，直到所有硬链接被删）。</td><td style=text-align:center>原文件删除，软链接<strong>失效</strong>（变成死链接/红字闪烁）。</td></tr><tr><td style=text-align:center><strong>文件大小</strong></td><td style=text-align:center>和原文件一样大（因为本质上就是同一个文件）。</td><td style=text-align:center>很小（仅包含目标文件路径的字符数）。</td></tr><tr><td style=text-align:center><strong>优点</strong></td><td style=text-align:center>安全（防误删）、读写速度极快（无需解析路径）。</td><td style=text-align:center>灵活（可跨分区、可链接目录），能节省大量磁盘空间（适合做大文件或目录的快捷入口）。</td></tr><tr><td style=text-align:center><strong>缺点</strong></td><td style=text-align:center>不灵活，不能跨分区，不能链接目录。</td><td style=text-align:center>一旦原文件被移动或删除，链接就会断裂失效。</td></tr></tbody></table></div><footer class=post-footer><ul class=post-tags><li><a href=https://Mosfei.github.io/profile/tags/%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86/>文件管理</a></li><li><a href=https://Mosfei.github.io/profile/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/>命令行</a></li></ul><nav class=paginav><a class=next href=https://Mosfei.github.io/profile/posts/lab-1/><span class=title>Next »</span>
+<span>实验一：Linux安装及基本命令练习</span></a></nav><ul class=share-buttons><li><a target=_blank rel="noopener noreferrer" aria-label="share Linux文件管理及文件过滤实践 on x" href="https://x.com/intent/tweet/?text=Linux%e6%96%87%e4%bb%b6%e7%ae%a1%e7%90%86%e5%8f%8a%e6%96%87%e4%bb%b6%e8%bf%87%e6%bb%a4%e5%ae%9e%e8%b7%b5&amp;url=https%3a%2f%2fMosfei.github.io%2fprofile%2fposts%2flab-2%2f&amp;hashtags=%e6%96%87%e4%bb%b6%e7%ae%a1%e7%90%86%2c%e5%91%bd%e4%bb%a4%e8%a1%8c"><svg viewBox="0 0 512 512" height="30" width="30" fill="currentColor"><path d="M512 62.554V449.446C512 483.97 483.97 512 449.446 512H62.554C28.03 512 0 483.97.0 449.446V62.554C0 28.03 28.029.0 62.554.0H449.446C483.971.0 512 28.03 512 62.554zM269.951 190.75 182.567 75.216H56L207.216 272.95 63.9 436.783h61.366L235.9 310.383l96.667 126.4H456L298.367 228.367l134-153.151H371.033zM127.633 110h36.468l219.38 290.065H349.5z"/></svg></a></li><li><a target=_blank rel="noopener noreferrer" aria-label="share Linux文件管理及文件过滤实践 on linkedin" href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3a%2f%2fMosfei.github.io%2fprofile%2fposts%2flab-2%2f&amp;title=Linux%e6%96%87%e4%bb%b6%e7%ae%a1%e7%90%86%e5%8f%8a%e6%96%87%e4%bb%b6%e8%bf%87%e6%bb%a4%e5%ae%9e%e8%b7%b5&amp;summary=Linux%e6%96%87%e4%bb%b6%e7%ae%a1%e7%90%86%e5%8f%8a%e6%96%87%e4%bb%b6%e8%bf%87%e6%bb%a4%e5%ae%9e%e8%b7%b5&amp;source=https%3a%2f%2fMosfei.github.io%2fprofile%2fposts%2flab-2%2f"><svg viewBox="0 0 512 512" height="30" width="30" fill="currentColor"><path d="M449.446.0C483.971.0 512 28.03 512 62.554v386.892C512 483.97 483.97 512 449.446 512H62.554c-34.524.0-62.554-28.03-62.554-62.554V62.554c0-34.524 28.029-62.554 62.554-62.554h386.892zM160.461 423.278V197.561h-75.04v225.717h75.04zm270.539.0V293.839c0-69.333-37.018-101.586-86.381-101.586-39.804.0-57.634 21.891-67.617 37.266v-31.958h-75.021c.995 21.181.0 225.717.0 225.717h75.02V297.222c0-6.748.486-13.492 2.474-18.315 5.414-13.475 17.767-27.434 38.494-27.434 27.135.0 38.007 20.707 38.007 51.037v120.768H431zM123.448 88.722C97.774 88.722 81 105.601 81 127.724c0 21.658 16.264 39.002 41.455 39.002h.484c26.165.0 42.452-17.344 42.452-39.002-.485-22.092-16.241-38.954-41.943-39.002z"/></svg></a></li><li><a target=_blank rel="noopener noreferrer" aria-label="share Linux文件管理及文件过滤实践 on reddit" href="https://reddit.com/submit?url=https%3a%2f%2fMosfei.github.io%2fprofile%2fposts%2flab-2%2f&title=Linux%e6%96%87%e4%bb%b6%e7%ae%a1%e7%90%86%e5%8f%8a%e6%96%87%e4%bb%b6%e8%bf%87%e6%bb%a4%e5%ae%9e%e8%b7%b5"><svg viewBox="0 0 512 512" height="30" width="30" fill="currentColor"><path d="M449.446.0C483.971.0 512 28.03 512 62.554v386.892C512 483.97 483.97 512 449.446 512H62.554c-34.524.0-62.554-28.03-62.554-62.554V62.554c0-34.524 28.029-62.554 62.554-62.554h386.892zM446 265.638c0-22.964-18.616-41.58-41.58-41.58-11.211.0-21.361 4.457-28.841 11.666-28.424-20.508-67.586-33.757-111.204-35.278l18.941-89.121 61.884 13.157c.756 15.734 13.642 28.29 29.56 28.29 16.407.0 29.706-13.299 29.706-29.701.0-16.403-13.299-29.702-29.706-29.702-11.666.0-21.657 6.792-26.515 16.578l-69.105-14.69c-1.922-.418-3.939-.042-5.585 1.036-1.658 1.073-2.811 2.761-3.224 4.686l-21.152 99.438c-44.258 1.228-84.046 14.494-112.837 35.232-7.468-7.164-17.589-11.591-28.757-11.591-22.965.0-41.585 18.616-41.585 41.58.0 16.896 10.095 31.41 24.568 37.918-.639 4.135-.99 8.328-.99 12.576.0 63.977 74.469 115.836 166.33 115.836s166.334-51.859 166.334-115.836c0-4.218-.347-8.387-.977-12.493 14.564-6.47 24.735-21.034 24.735-38.001zM326.526 373.831c-20.27 20.241-59.115 21.816-70.534 21.816-11.428.0-50.277-1.575-70.522-21.82-3.007-3.008-3.007-7.882.0-10.889 3.003-2.999 7.882-3.003 10.885.0 12.777 12.781 40.11 17.317 59.637 17.317 19.522.0 46.86-4.536 59.657-17.321 3.016-2.999 7.886-2.995 10.885.008 3.008 3.011 3.003 7.882-.008 10.889zm-5.23-48.781c-16.373.0-29.701-13.324-29.701-29.698.0-16.381 13.328-29.714 29.701-29.714 16.378.0 29.706 13.333 29.706 29.714.0 16.374-13.328 29.698-29.706 29.698zM160.91 295.348c0-16.381 13.328-29.71 29.714-29.71 16.369.0 29.689 13.329 29.689 29.71.0 16.373-13.32 29.693-29.689 29.693-16.386.0-29.714-13.32-29.714-29.693z"/></svg></a></li><li><a target=_blank rel="noopener noreferrer" aria-label="share Linux文件管理及文件过滤实践 on facebook" href="https://facebook.com/sharer/sharer.php?u=https%3a%2f%2fMosfei.github.io%2fprofile%2fposts%2flab-2%2f"><svg viewBox="0 0 512 512" height="30" width="30" fill="currentColor"><path d="M449.446.0C483.971.0 512 28.03 512 62.554v386.892C512 483.97 483.97 512 449.446 512H342.978V319.085h66.6l12.672-82.621h-79.272v-53.617c0-22.603 11.073-44.636 46.58-44.636H425.6v-70.34s-32.71-5.582-63.982-5.582c-65.288.0-107.96 39.569-107.96 111.204v62.971h-72.573v82.621h72.573V512h-191.104c-34.524.0-62.554-28.03-62.554-62.554V62.554c0-34.524 28.029-62.554 62.554-62.554h386.892z"/></svg></a></li><li><a target=_blank rel="noopener noreferrer" aria-label="share Linux文件管理及文件过滤实践 on whatsapp" href="https://api.whatsapp.com/send?text=Linux%e6%96%87%e4%bb%b6%e7%ae%a1%e7%90%86%e5%8f%8a%e6%96%87%e4%bb%b6%e8%bf%87%e6%bb%a4%e5%ae%9e%e8%b7%b5%20-%20https%3a%2f%2fMosfei.github.io%2fprofile%2fposts%2flab-2%2f"><svg viewBox="0 0 512 512" height="30" width="30" fill="currentColor"><path d="M449.446.0C483.971.0 512 28.03 512 62.554v386.892C512 483.97 483.97 512 449.446 512H62.554c-34.524.0-62.554-28.03-62.554-62.554V62.554c0-34.524 28.029-62.554 62.554-62.554h386.892zm-58.673 127.703c-33.842-33.881-78.847-52.548-126.798-52.568-98.799.0-179.21 80.405-179.249 179.234-.013 31.593 8.241 62.428 23.927 89.612l-25.429 92.884 95.021-24.925c26.181 14.28 55.659 21.807 85.658 21.816h.074c98.789.0 179.206-80.413 179.247-179.243.018-47.895-18.61-92.93-52.451-126.81zM263.976 403.485h-.06c-26.734-.01-52.954-7.193-75.828-20.767l-5.441-3.229-56.386 14.792 15.05-54.977-3.542-5.637c-14.913-23.72-22.791-51.136-22.779-79.287.033-82.142 66.867-148.971 149.046-148.971 39.793.014 77.199 15.531 105.329 43.692 28.128 28.16 43.609 65.592 43.594 105.4-.034 82.149-66.866 148.983-148.983 148.984zm81.721-111.581c-4.479-2.242-26.499-13.075-30.604-14.571-4.105-1.495-7.091-2.241-10.077 2.241-2.986 4.483-11.569 14.572-14.182 17.562-2.612 2.988-5.225 3.364-9.703 1.12-4.479-2.241-18.91-6.97-36.017-22.23C231.8 264.15 222.81 249.484 220.198 245s-.279-6.908 1.963-9.14c2.016-2.007 4.48-5.232 6.719-7.847 2.24-2.615 2.986-4.484 4.479-7.472 1.493-2.99.747-5.604-.374-7.846-1.119-2.241-10.077-24.288-13.809-33.256-3.635-8.733-7.327-7.55-10.077-7.688-2.609-.13-5.598-.158-8.583-.158-2.986.0-7.839 1.121-11.944 5.604-4.105 4.484-15.675 15.32-15.675 37.364.0 22.046 16.048 43.342 18.287 46.332 2.24 2.99 31.582 48.227 76.511 67.627 10.685 4.615 19.028 7.371 25.533 9.434 10.728 3.41 20.492 2.929 28.209 1.775 8.605-1.285 26.499-10.833 30.231-21.295 3.732-10.464 3.732-19.431 2.612-21.298-1.119-1.869-4.105-2.99-8.583-5.232z"/></svg></a></li><li><a target=_blank rel="noopener noreferrer" aria-label="share Linux文件管理及文件过滤实践 on telegram" href="https://telegram.me/share/url?text=Linux%e6%96%87%e4%bb%b6%e7%ae%a1%e7%90%86%e5%8f%8a%e6%96%87%e4%bb%b6%e8%bf%87%e6%bb%a4%e5%ae%9e%e8%b7%b5&amp;url=https%3a%2f%2fMosfei.github.io%2fprofile%2fposts%2flab-2%2f"><svg viewBox="2 2 28 28" height="30" width="30" fill="currentColor"><path d="M26.49 29.86H5.5a3.37 3.37.0 01-2.47-1 3.35 3.35.0 01-1-2.47V5.48A3.36 3.36.0 013 3 3.37 3.37.0 015.5 2h21A3.38 3.38.0 0129 3a3.36 3.36.0 011 2.46V26.37a3.35 3.35.0 01-1 2.47 3.38 3.38.0 01-2.51 1.02zm-5.38-6.71a.79.79.0 00.85-.66L24.73 9.24a.55.55.0 00-.18-.46.62.62.0 00-.41-.17q-.08.0-16.53 6.11a.59.59.0 00-.41.59.57.57.0 00.43.52l4 1.24 1.61 4.83a.62.62.0 00.63.43.56.56.0 00.4-.17L16.54 20l4.09 3A.9.9.0 0021.11 23.15zM13.8 20.71l-1.21-4q8.72-5.55 8.78-5.55c.15.0.23.0.23.16a.18.18.0 010 .06s-2.51 2.3-7.52 6.8z"/></svg></a></li><li><a target=_blank rel="noopener noreferrer" aria-label="share Linux文件管理及文件过滤实践 on ycombinator" href="https://news.ycombinator.com/submitlink?t=Linux%e6%96%87%e4%bb%b6%e7%ae%a1%e7%90%86%e5%8f%8a%e6%96%87%e4%bb%b6%e8%bf%87%e6%bb%a4%e5%ae%9e%e8%b7%b5&u=https%3a%2f%2fMosfei.github.io%2fprofile%2fposts%2flab-2%2f"><svg width="30" height="30" viewBox="0 0 512 512" fill="currentColor"><path d="M449.446.0C483.971.0 512 28.03 512 62.554V449.446C512 483.97 483.97 512 449.446 512H62.554C28.03 512 0 483.97.0 449.446V62.554C0 28.03 28.029.0 62.554.0H449.446zM183.8767 87.9921h-62.034L230.6673 292.4508V424.0079h50.6655V292.4508L390.1575 87.9921H328.1233L256 238.2489z"/></svg></a></li></ul></footer></article></main><footer class=footer><span>&copy; 2026 <a href=https://Mosfei.github.io/profile/>hmz的个人博客</a></span> ·
+<span>Powered by
+<a href="https://gohugo.io/?utm_source=papermod" rel=noopener target=_blank>Hugo</a> &
+<a href=https://github.com/adityatelange/hugo-PaperMod/ rel=noopener target=_blank>PaperMod</a></span></footer><a href=#top id=top-link class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey=g><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+</a><script>let menu=document.getElementById("menu");if(menu){const e=localStorage.getItem("menu-scroll-position");e&&(menu.scrollLeft=parseInt(e,10));let t;menu.addEventListener("scroll",function(){clearTimeout(t),t=setTimeout(function(){localStorage.setItem("menu-scroll-position",menu.scrollLeft)},150)},{passive:!0})}document.querySelectorAll('a[href^="#"]').forEach(e=>{e.addEventListener("click",function(e){e.preventDefault();var n=this.getAttribute("href").substr(1);const t=document.querySelector(`[id='${decodeURIComponent(n)}']`);window.matchMedia("(prefers-reduced-motion: reduce)").matches?t.scrollIntoView():t.scrollIntoView({behavior:"smooth"}),t.tabIndex<0&&!t.hasAttribute("tabindex")&&t.setAttribute("tabindex","-1"),t.focus({preventScroll:!0}),n==="top"?history.replaceState(null,null," "):history.pushState(null,null,`#${n}`)})})</script><script>var toplink=document.getElementById("top-link"),scrollTicking=!1;window.addEventListener("scroll",function(){if(scrollTicking)return;scrollTicking=!0,requestAnimationFrame(function(){const e=window.innerHeight,t=document.body.scrollTop>e||document.documentElement.scrollTop>e;toplink.classList.toggle("hidden",!t),scrollTicking=!1})},{passive:!0})</script><script>document.getElementById("theme-toggle").addEventListener("click",()=>{const e=document.querySelector("html");e.dataset.theme==="dark"?(e.dataset.theme="light",localStorage.setItem("pref-theme","light")):(e.dataset.theme="dark",localStorage.setItem("pref-theme","dark"))})</script><script>document.querySelectorAll("pre > code").forEach(e=>{const n=e.parentNode.parentNode,t=document.createElement("button");t.classList.add("copy-code"),t.innerHTML="copy";function s(){t.innerHTML="copied!",setTimeout(()=>{t.innerHTML="copy"},2e3)}t.addEventListener("click",t=>{if("clipboard"in navigator){navigator.clipboard.writeText(e.textContent),s();return}const n=document.createRange();n.selectNodeContents(e);const o=window.getSelection();o.removeAllRanges(),o.addRange(n);try{document.execCommand("copy"),s()}catch{}o.removeRange(n)}),n.classList.contains("highlight")?n.appendChild(t):n.parentNode.firstChild==n||(e.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName=="TABLE"?e.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(t):e.parentNode.appendChild(t))})</script></body></html>

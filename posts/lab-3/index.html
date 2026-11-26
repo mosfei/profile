@@ -1,0 +1,328 @@
+<!doctype html><html lang=en dir=auto data-theme=auto><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1,shrink-to-fit=no"><meta name=robots content="index, follow"><title>实验三 Linux Shell 编程及Makefile实践 | hmz的个人博客</title><meta name=keywords content="文件管理,命令行"><meta name=description content='实验三 Linux Shell 编程及Makefile实践
+一、实验目的
+1、掌握在Linux下用vim编写Bash Shell 脚本的基本流程（新建、编辑、保存、赋予权限、运行）；
+2、理解并运行Shell的条件半段（if/elif/else）与case语句；
+3、掌握read读取键盘输入、date生成时间戳、文件与目录操作等常用语法；
+4、学会把程序运行信息输出到屏幕并同时写入带日期的日志文件；
+5、掌握for循环遍历命令行参数的方法；
+6、培养脚本调试（bash -x）与打包交付的实验习惯。
+二、实验内容与步骤
+（一）Shell脚本编程
+1、脚本1：age_room.sh（年龄分房）
+步骤1：创建并编写脚本
+vim age_room.sh
+
+步骤2：编辑脚本内容如下
+#!/bin/bash
+# 功能：从键盘读取年龄，按年龄段分配到对应房间
+# 作者：实验三
+# 日期：2026 年 9 月
+clear
+echo "====================================="
+echo " 欢迎使用年龄分房系统"
+echo "====================================="
+read -p "Input your age！ " age
+# 判断年龄是否为正整数
+if ! [["$age"=~^[0-9]+$]]; then
+ 	echo "错误：请输入有效的数字！"
+ 	exit 1
+fi
+if [ "$age" -ge 20 ] && [ "$age" -le 29 ]; then
+	echo "Please go to room 101！"
+elif [ "$age" -ge 30 ] && [ "$age" -le 39 ]; then
+	echo "Please go to room 201！"
+elif [ "$age" -ge 40 ] && [ "$age" -le 49 ]; then
+	echo "Please go to room 301！"
+elif [ "$age" -ge 50 ] && [ "$age" -le 59 ]; then
+	echo "Please go to room 401！"
+elif [ "$age" -ge 60 ] && [ "$age" -le 69 ]; then
+	echo "Please go to room 501！"
+else
+ 	echo "Please wait at the door！"
+fi
+'><meta name=author content><link rel=canonical href=https://Mosfei.github.io/profile/posts/lab-3/><link crossorigin=anonymous href=/profile/assets/css/stylesheet.95ae6e9689bd0037456375629f411acbf8ed76e0e9a7599900ad281f9526dee6.css integrity="sha256-la5ulom9ADdFY3Vin0Eay/jtduDpp1mZAK0oH5Um3uY=" rel="preload stylesheet" as=style><link rel=icon href=https://Mosfei.github.io/profile/favicon.ico><link rel=icon type=image/png sizes=16x16 href=https://Mosfei.github.io/profile/favicon-16x16.png><link rel=icon type=image/png sizes=32x32 href=https://Mosfei.github.io/profile/favicon-32x32.png><link rel=apple-touch-icon href=https://Mosfei.github.io/profile/apple-touch-icon.png><link rel=mask-icon href=https://Mosfei.github.io/profile/safari-pinned-tab.svg><meta name=theme-color content="#2e2e33"><meta name=msapplication-TileColor content="#2e2e33"><link rel=alternate hreflang=en href=https://Mosfei.github.io/profile/posts/lab-3/><noscript><style>#theme-toggle,.top-link{display:none}</style><style>@media(prefers-color-scheme:dark){:root{--theme:rgb(29, 30, 32);--entry:rgb(46, 46, 51);--primary:rgb(218, 218, 219);--secondary:rgb(155, 156, 157);--tertiary:rgb(65, 66, 68);--content:rgb(196, 196, 197);--code-block-bg:rgb(46, 46, 51);--code-bg:rgb(55, 56, 62);--border:rgb(51, 51, 51);color-scheme:dark}.list{background:var(--theme)}.toc{background:var(--entry)}}</style></noscript><script>localStorage.getItem("pref-theme")==="dark"?document.querySelector("html").dataset.theme="dark":localStorage.getItem("pref-theme")==="light"?document.querySelector("html").dataset.theme="light":window.matchMedia("(prefers-color-scheme: dark)").matches?document.querySelector("html").dataset.theme="dark":document.querySelector("html").dataset.theme="light"</script><meta property="og:url" content="https://Mosfei.github.io/profile/posts/lab-3/"><meta property="og:site_name" content="hmz的个人博客"><meta property="og:title" content="实验三 Linux Shell 编程及Makefile实践"><meta property="og:description" content='实验三 Linux Shell 编程及Makefile实践 一、实验目的 1、掌握在Linux下用vim编写Bash Shell 脚本的基本流程（新建、编辑、保存、赋予权限、运行）；
+2、理解并运行Shell的条件半段（if/elif/else）与case语句；
+3、掌握read读取键盘输入、date生成时间戳、文件与目录操作等常用语法；
+4、学会把程序运行信息输出到屏幕并同时写入带日期的日志文件；
+5、掌握for循环遍历命令行参数的方法；
+6、培养脚本调试（bash -x）与打包交付的实验习惯。
+二、实验内容与步骤 （一）Shell脚本编程 1、脚本1：age_room.sh（年龄分房） 步骤1：创建并编写脚本
+vim age_room.sh 步骤2：编辑脚本内容如下
+#!/bin/bash# 功能：从键盘读取年龄，按年龄段分配到对应房间# 作者：实验三# 日期：2026 年 9 月clearecho "====================================="echo " 欢迎使用年龄分房系统"echo "====================================="read -p "Input your age！ " age# 判断年龄是否为正整数if ! [["$age"=~^[0-9]+$]]; thenecho "错误：请输入有效的数字！"exit 1fiif [ "$age" -ge 20 ] && [ "$age" -le 29 ]; thenecho "Please go to room 101！"elif [ "$age" -ge 30 ] && [ "$age" -le 39 ]; thenecho "Please go to room 201！"elif [ "$age" -ge 40 ] && [ "$age" -le 49 ]; thenecho "Please go to room 301！"elif [ "$age" -ge 50 ] && [ "$age" -le 59 ]; thenecho "Please go to room 401！"elif [ "$age" -ge 60 ] && [ "$age" -le 69 ]; thenecho "Please go to room 501！"elseecho "Please wait at the door！"fi'><meta property="og:locale" content="zh_cn"><meta property="og:type" content="article"><meta property="article:section" content="posts"><meta property="article:published_time" content="2026-11-26T00:00:00+00:00"><meta property="article:modified_time" content="2026-11-26T00:00:00+00:00"><meta property="article:tag" content="文件管理"><meta property="article:tag" content="命令行"><meta name=twitter:card content="summary"><meta name=twitter:title content="实验三 Linux Shell 编程及Makefile实践"><meta name=twitter:description content='实验三 Linux Shell 编程及Makefile实践 一、实验目的 1、掌握在Linux下用vim编写Bash Shell 脚本的基本流程（新建、编辑、保存、赋予权限、运行）；
+2、理解并运行Shell的条件半段（if/elif/else）与case语句；
+3、掌握read读取键盘输入、date生成时间戳、文件与目录操作等常用语法；
+4、学会把程序运行信息输出到屏幕并同时写入带日期的日志文件；
+5、掌握for循环遍历命令行参数的方法；
+6、培养脚本调试（bash -x）与打包交付的实验习惯。
+二、实验内容与步骤 （一）Shell脚本编程 1、脚本1：age_room.sh（年龄分房） 步骤1：创建并编写脚本
+vim age_room.sh 步骤2：编辑脚本内容如下
+#!/bin/bash# 功能：从键盘读取年龄，按年龄段分配到对应房间# 作者：实验三# 日期：2026 年 9 月clearecho "====================================="echo " 欢迎使用年龄分房系统"echo "====================================="read -p "Input your age！ " age# 判断年龄是否为正整数if ! [["$age"=~^[0-9]+$]]; thenecho "错误：请输入有效的数字！"exit 1fiif [ "$age" -ge 20 ] && [ "$age" -le 29 ]; thenecho "Please go to room 101！"elif [ "$age" -ge 30 ] && [ "$age" -le 39 ]; thenecho "Please go to room 201！"elif [ "$age" -ge 40 ] && [ "$age" -le 49 ]; thenecho "Please go to room 301！"elif [ "$age" -ge 50 ] && [ "$age" -le 59 ]; thenecho "Please go to room 401！"elif [ "$age" -ge 60 ] && [ "$age" -le 69 ]; thenecho "Please go to room 501！"elseecho "Please wait at the door！"fi'><script type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Posts","item":"https://Mosfei.github.io/profile/posts/"},{"@type":"ListItem","position":2,"name":"实验三 Linux Shell 编程及Makefile实践","item":"https://Mosfei.github.io/profile/posts/lab-3/"}]}</script><script type=application/ld+json>{"@context":"https://schema.org","@type":"BlogPosting","headline":"实验三 Linux Shell 编程及Makefile实践","name":"实验三 Linux Shell 编程及Makefile实践","description":"实验三 Linux Shell 编程及Makefile实践 一、实验目的 1、掌握在Linux下用vim编写Bash Shell 脚本的基本流程（新建、编辑、保存、赋予权限、运行）；\n2、理解并运行Shell的条件半段（if/elif/else）与case语句；\n3、掌握read读取键盘输入、date生成时间戳、文件与目录操作等常用语法；\n4、学会把程序运行信息输出到屏幕并同时写入带日期的日志文件；\n5、掌握for循环遍历命令行参数的方法；\n6、培养脚本调试（bash -x）与打包交付的实验习惯。\n二、实验内容与步骤 （一）Shell脚本编程 1、脚本1：age_room.sh（年龄分房） 步骤1：创建并编写脚本\nvim age_room.sh 步骤2：编辑脚本内容如下\n#!/bin/bash\r# 功能：从键盘读取年龄，按年龄段分配到对应房间\r# 作者：实验三\r# 日期：2026 年 9 月\rclear\recho \u0026#34;=====================================\u0026#34;\recho \u0026#34; 欢迎使用年龄分房系统\u0026#34;\recho \u0026#34;=====================================\u0026#34;\rread -p \u0026#34;Input your age！ \u0026#34; age\r# 判断年龄是否为正整数\rif ! [[\u0026#34;$age\u0026#34;=~^[0-9]+$]]; then\recho \u0026#34;错误：请输入有效的数字！\u0026#34;\rexit 1\rfi\rif [ \u0026#34;$age\u0026#34; -ge 20 ] \u0026amp;\u0026amp; [ \u0026#34;$age\u0026#34; -le 29 ]; then\recho \u0026#34;Please go to room 101！\u0026#34;\relif [ \u0026#34;$age\u0026#34; -ge 30 ] \u0026amp;\u0026amp; [ \u0026#34;$age\u0026#34; -le 39 ]; then\recho \u0026#34;Please go to room 201！\u0026#34;\relif [ \u0026#34;$age\u0026#34; -ge 40 ] \u0026amp;\u0026amp; [ \u0026#34;$age\u0026#34; -le 49 ]; then\recho \u0026#34;Please go to room 301！\u0026#34;\relif [ \u0026#34;$age\u0026#34; -ge 50 ] \u0026amp;\u0026amp; [ \u0026#34;$age\u0026#34; -le 59 ]; then\recho \u0026#34;Please go to room 401！\u0026#34;\relif [ \u0026#34;$age\u0026#34; -ge 60 ] \u0026amp;\u0026amp; [ \u0026#34;$age\u0026#34; -le 69 ]; then\recho \u0026#34;Please go to room 501！\u0026#34;\relse\recho \u0026#34;Please wait at the door！\u0026#34;\rfi ","keywords":["文件管理","命令行"],"articleBody":"实验三 Linux Shell 编程及Makefile实践 一、实验目的 1、掌握在Linux下用vim编写Bash Shell 脚本的基本流程（新建、编辑、保存、赋予权限、运行）；\n2、理解并运行Shell的条件半段（if/elif/else）与case语句；\n3、掌握read读取键盘输入、date生成时间戳、文件与目录操作等常用语法；\n4、学会把程序运行信息输出到屏幕并同时写入带日期的日志文件；\n5、掌握for循环遍历命令行参数的方法；\n6、培养脚本调试（bash -x）与打包交付的实验习惯。\n二、实验内容与步骤 （一）Shell脚本编程 1、脚本1：age_room.sh（年龄分房） 步骤1：创建并编写脚本\nvim age_room.sh 步骤2：编辑脚本内容如下\n#!/bin/bash\r# 功能：从键盘读取年龄，按年龄段分配到对应房间\r# 作者：实验三\r# 日期：2026 年 9 月\rclear\recho \"=====================================\"\recho \" 欢迎使用年龄分房系统\"\recho \"=====================================\"\rread -p \"Input your age！ \" age\r# 判断年龄是否为正整数\rif ! [[\"$age\"=~^[0-9]+$]]; then\recho \"错误：请输入有效的数字！\"\rexit 1\rfi\rif [ \"$age\" -ge 20 ] \u0026\u0026 [ \"$age\" -le 29 ]; then\recho \"Please go to room 101！\"\relif [ \"$age\" -ge 30 ] \u0026\u0026 [ \"$age\" -le 39 ]; then\recho \"Please go to room 201！\"\relif [ \"$age\" -ge 40 ] \u0026\u0026 [ \"$age\" -le 49 ]; then\recho \"Please go to room 301！\"\relif [ \"$age\" -ge 50 ] \u0026\u0026 [ \"$age\" -le 59 ]; then\recho \"Please go to room 401！\"\relif [ \"$age\" -ge 60 ] \u0026\u0026 [ \"$age\" -le 69 ]; then\recho \"Please go to room 501！\"\relse\recho \"Please wait at the door！\"\rfi 步骤3：赋予执行权限运行\nchmod +x age_room.sh\r./age_room.sh 步骤4：测试不同年龄段\n输入年龄 预期输出 25 Please go to room 101! 35 Please go to room 201! 45 Please go to room 301! 55 Please go to room 401! 65 Please go to room 501! 18 Please wait at the door! 70 Please wait at the door! abc 错误：请输入有效的数字！ 2、脚本2：test2_backup.sh 步骤1：创建并编写脚本\nvim test2_backup.sh 步骤2：编辑脚本内容如下：\n#!/bin/bash\r# 脚本2：备份指定的文件/目录，并记录带日期的日志\r# 功能：遍历所有传入参数，对存在的文件/目录进行备份，不存在则记录失败\r# 作者：黄明铚 实验三\r# 日期： 2026年10月22日\rLOG_DIR=\"./backup_logs\"\rmkdir -p \"$LOG_DIR\"\rTS=$(date +\"%Y-%m-%d-%H-%M-%S\")\rLOG_FILE=\"$LOG_DIR/$TS.log\"\recho \"Backup Process Begins\" | tee -a \"$LOG_FILE\"\rfor item in \"$@\"; do\rif [ -e \"$item\" ]; then\rcp -r \"$item\" \"${item}.bak.$TS\"\recho \"$TS SUCCESS in backup file/directory($item)\" | tee -a \"$LOG_FILE\"\relse\recho \"$TS FAILED: $item not found\" | tee -a \"$LOG_FILE\"\rfi\rdone\recho \"Backup Process Ends\" | tee -a \"$LOG_FILE\" 步骤3：赋予执行权限\nchmod +x test2_backup.sh 步骤4：准备测试数据并运行\n# 创建测试文件/目录\rmkdir -p test_dir\rtouch file2.c # 运行备份脚本\r./test2_backup.sh test_dir file2.c 预期输出：\nBackup Process Begins\r........\rBackup Process Ends 步骤5：查看备份结果\n# 查看生成的备份文件\rls -la | grep \"bak\"\r# 查看日志文件\rcat backup_logs/*.log 3、脚本调试联系 1.使用bash -x 进行脚本调试\n# 调试模式运行脚本1\rbash -x age_room.sh # 调试模式运行脚本2\rbash -x test2_backup.sh test_dir file2.c 2.使用case语句改写脚本1\n#!/bin/bash\r# age_room.sh 使用 case 改写\rclear\rread -p \"Input your age: \" age\rcase \"$age\" in\r2[0-9]) echo \"Please go to room 101!\" ;;\r3[0-9]) echo \"Please go to room 201!\" ;;\r4[0-9]) echo \"Please go to room 301!\" ;;\r5[0-9]) echo \"Please go to room 401!\" ;;\r6[0-9]) echo \"Please go to room 501!\" ;;\r*) echo \"Please wait at the door!\" ;;\resac （二）Makefile 实践 步骤1：准备C语言源文件 创建三个简单的C文件用于演示Makefile编译：\n文件一（main.c）：\n#include #include \"hello.h\"\rint main() {\rprintf(\"=========================================\\n\");\rprintf(\" Makefile 实践演示\\n\");\rprintf(\"=========================================\\n\");\rprintf(\"Hello, World!\\n\");\rprint_hello();\rprintf(\"=========================================\\n\");\rreturn 0;\r} 文件二（hello.c）：\n#include #include \"hello.h\"\rvoid print_hello() {\rprintf(\"Welcome to Makefile practice!\\n\");\rprintf(\"This program is built with Makefile.\\n\");\r} 文件三（hello.h）：\n#ifndef HELLO_H\r#define HELLO_H\rvoid print_hello();\r#endif 步骤2：编写Makefile vim Makefile # ==========================================================\r# Makefile - 基础版本\r# 功能：编译 hello 程序\r# ==========================================================\r# 目标: 依赖\r# 命令\rhello: main.o hello.o\rgcc -o hello main.o hello.o\rmain.o: main.c hello.h\rgcc -c main.c\rhello.o: hello.c hello.h\rgcc -c hello.c\rclean:\rrm -f hello main.o hello.o\r.PHONY: clean 步骤3：编译运行 # 执行编译\rmake\r# 查看生成的文件\rls -la\r# 运行程序\r./hello\r# 清理目标文件\rmake clean 步骤4：编写Makefile（使用变量） # ==========================================================\r# Makefile - 使用变量\r# ==========================================================\rCC = gcc\rCFLAGS = -Wall -g -O2\rLDFLAGS = -lm\rTARGET = hello\rOBJS = main.o hello.o\rall: $(TARGET)\r$(TARGET): $(OBJS)\r$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)\r%.o: %.c hello.h\r$(CC) $(CFLAGS) -c $\u003c -o $@\rclean:\rrm -f $(TARGET) $(OBJS)\r.PHONY: all clean 随后进行编译运行：\n步骤5：编写Makefile（版本3） # ==========================================================\r# Makefile - 增强版（完整功能）\r# ==========================================================\r# -------- 变量定义 --------\rCC = gcc\rCFLAGS = -Wall -g -O2\rLDFLAGS = -lm\rTARGET = hello\rSRCS = main.c hello.c\rOBJS = $(SRCS:.c=.o)\rDEPS = hello.h\rVERSION = 1.0\r# -------- 默认目标 --------\rall: $(TARGET)\r# -------- 链接 --------\r$(TARGET): $(OBJS)\r@echo \"=========================================\"\r@echo \" 开始链接 $(TARGET) (版本 $(VERSION))\"\r@echo \"=========================================\"\r$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)\r@echo \"编译完成！运行 ./$(TARGET) 查看结果\"\r# -------- 编译 --------\r%.o: %.c $(DEPS)\r@echo \"编译 $\u003c ...\"\r$(CC) $(CFLAGS) -c $\u003c -o $@\r# -------- 运行 --------\rrun: $(TARGET)\r@echo \"=========================================\"\r@echo \" 运行 $(TARGET)\"\r@echo \"=========================================\"\r./$(TARGET)\r# -------- 清理 --------\rclean:\r@echo \"清理编译文件...\"\rrm -f $(TARGET) $(OBJS)\r@echo \"清理完成！\"\r# -------- 彻底清理（包含备份文件和日志） --------\rdistclean: clean\r@echo \"彻底清理...\"\rrm -f *.bak.*\rrm -rf backup_logs/\r@echo \"彻底清理完成！\"\r# -------- 查看依赖关系 --------\rdepends:\r@echo \"源文件: $(SRCS)\"\r@echo \"目标文件: $(OBJS)\"\r@echo \"依赖文件: $(DEPS)\"\r@echo \"最终目标: $(TARGET)\"\r# -------- 帮助信息 --------\rhelp:\r@echo \"=========================================\"\r@echo \" $(TARGET) Makefile 使用帮助\"\r@echo \"=========================================\"\r@echo \"可用目标:\"\r@echo \" make all - 编译程序（默认）\"\r@echo \" make run - 编译并运行\"\r@echo \" make clean - 清理编译文件\"\r@echo \" make distclean - 彻底清理（含备份）\"\r@echo \" make depends - 查看依赖关系\"\r@echo \" make help - 显示此帮助\"\r@echo \"=========================================\"\r# -------- 伪目标声明 --------\r.PHONY: all run clean distclean depends help 步骤6：测试Makefile个目标 #显示帮助\rmake help\r#编译程序\rmake all\r#编译并运行\rmake run\r#查看依赖关系\rmake depends\r#清理\rmake clean\r#彻底清理\rmake distclean 三、思考题 1. 脚本 1 除 if/elif 外，能否用 case 语句改写？请给出核心写法。 答：可以。使用 case 语句改写多分支判断时，代码结构会比 if/elif 更加清晰。但需要注意，case 语句使用的是 Shell 通配符，而不是正则表达式，因此范围匹配要写成 2[0-9] 的形式。\n核心写法如下：\ncase \"$age\" in\r2[0-9]) echo \"Please go to room 101!\" ;;\r3[0-9]) echo \"Please go to room 201!\" ;;\r4[0-9]) echo \"Please go to room 301!\" ;;\r5[0-9]) echo \"Please go to room 401!\" ;;\r6[0-9]) echo \"Please go to room 501!\" ;;\r*) echo \"Please wait at the door!\" ;;\resac 2. 脚本 2 中 tee -a 的作用是什么？如果只用 \u003e 或 \u003e\u003e 重定向，会丢失屏幕输出还是丢失文件写入？ 答：\ntee -a 的作用：tee 命令相当于一个“T型管道”，它能把标准输入的数据同时输出到两个地方：一是终端屏幕（方便你实时看到），二是文件（写入日志）。-a 参数表示 Append（追加），即以追加模式写入文件，不会覆盖原有内容。 如果只用 \u003e 或 \u003e\u003e：会丢失屏幕输出。 \u003e（覆盖）或 \u003e\u003e（追加）是 Linux 的重定向操作符，它们会把命令的输出强行“重定向”并保存到文件中，屏幕上就什么都看不到了。 只有配合 tee 命令，才能在写入文件的同时，保留终端屏幕的实时显示。 3. 若要让备份同时生成压缩包（.tar.gz）而不是复制副本，应把 cp -r 替换成什么命令？ 答：应替换为 tar 命令。\n4. 如何在脚本中加入「参数个数检查」：当没有传入任何待备份文件时，提示用法并退出？ 答：可以使用 Shell 内置的特殊变量 $# 来检查传入参数的个数。如果 $# 等于 0，说明用户没有传任何参数。可以使用 if 语句进行判断并退出，具体写法如下所示：\n# 检查参数个数，$# 表示传入参数的个数\rif [ \"$#\" -eq 0 ]; then\recho \"错误：未提供待备份的文件或目录！\"\recho \"用法: $0 \u003c文件1\u003e [文件2] ...\"\rexit 1\rfi ","wordCount":"954","inLanguage":"en","datePublished":"2026-11-26T00:00:00Z","dateModified":"2026-11-26T00:00:00Z","mainEntityOfPage":{"@type":"WebPage","@id":"https://Mosfei.github.io/profile/posts/lab-3/"},"publisher":{"@type":"Organization","name":"hmz的个人博客","logo":{"@type":"ImageObject","url":"https://Mosfei.github.io/profile/favicon.ico"}}}</script></head><body id=top><header class=header><nav class=header-nav><div class=logo><a href=https://Mosfei.github.io/profile/ accesskey=h title="hmz的个人博客 (Alt + H)">hmz的个人博客</a><div class=logo-switches><button id=theme-toggle class=theme-toggle accesskey=t title="(Alt + T)" aria-label="Toggle theme">
+<svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+<svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg></button></div></div><ul id=menu class=menu><li><a href=https://Mosfei.github.io/profile/ title=首页><span>首页</span></a></li><li><a href=https://Mosfei.github.io/profile/about/ title=关于><span>关于</span></a></li><li><a href=https://Mosfei.github.io/profile/tags/ title=标签><span>标签</span></a></li><li><a href=https://Mosfei.github.io/profile/categories/ title=分类><span>分类</span></a></li><li><a href=https://Mosfei.github.io/profile/archives/ title=归档><span>归档</span></a></li><li><a href=https://Mosfei.github.io/profile/search/ title="搜索 (Alt + /)" accesskey=/><span>搜索</span></a></li></ul></nav></header><main class=main><article class=post-single><header class=post-header><nav class=breadcrumbs role=navigation aria-label=Breadcrumb><a href=/profile/>Home</a>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"><polyline points="9 18 15 12 9 6"/></svg>
+<a href=/profile/posts/>Posts</a>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right"><polyline points="9 18 15 12 9 6"/></svg></nav><h1 class="post-title entry-hint-parent">实验三 Linux Shell 编程及Makefile实践</h1><div class=post-meta><span title=2026-11-26T00:00:00+00:00>November 26, 2026</span>&nbsp;·&nbsp;<span>5 min</span></div></header><details class=toc><summary accesskey=c title="(Alt + C)"><span class=title>Table of Contents</span></summary><div class=inner><ul><li><a href=#%e5%ae%9e%e9%aa%8c%e4%b8%89-linux-shell-%e7%bc%96%e7%a8%8b%e5%8f%8amakefile%e5%ae%9e%e8%b7%b5 aria-label="实验三 Linux Shell 编程及Makefile实践">实验三 Linux Shell 编程及Makefile实践</a><ul><li><a href=#%e4%b8%80%e5%ae%9e%e9%aa%8c%e7%9b%ae%e7%9a%84 aria-label=一、实验目的>一、实验目的</a></li><li><a href=#%e4%ba%8c%e5%ae%9e%e9%aa%8c%e5%86%85%e5%ae%b9%e4%b8%8e%e6%ad%a5%e9%aa%a4 aria-label=二、实验内容与步骤>二、实验内容与步骤</a><ul><li><a href=#%e4%b8%80shell%e8%84%9a%e6%9c%ac%e7%bc%96%e7%a8%8b aria-label=（一）Shell脚本编程>（一）Shell脚本编程</a><ul><li><a href=#1%e8%84%9a%e6%9c%ac1age_roomsh%e5%b9%b4%e9%be%84%e5%88%86%e6%88%bf aria-label=1、脚本1：age_room.sh（年龄分房）>1、脚本1：age_room.sh（年龄分房）</a></li><li><a href=#2%e8%84%9a%e6%9c%ac2test2_backupsh aria-label=2、脚本2：test2_backup.sh>2、脚本2：test2_backup.sh</a></li><li><a href=#3%e8%84%9a%e6%9c%ac%e8%b0%83%e8%af%95%e8%81%94%e7%b3%bb aria-label=3、脚本调试联系>3、脚本调试联系</a></li></ul></li><li><a href=#%e4%ba%8cmakefile-%e5%ae%9e%e8%b7%b5 aria-label="（二）Makefile 实践">（二）Makefile 实践</a><ul><li><a href=#%e6%ad%a5%e9%aa%a41%e5%87%86%e5%a4%87c%e8%af%ad%e8%a8%80%e6%ba%90%e6%96%87%e4%bb%b6 aria-label=步骤1：准备C语言源文件>步骤1：准备C语言源文件</a></li><li><a href=#%e6%ad%a5%e9%aa%a42%e7%bc%96%e5%86%99makefile aria-label=步骤2：编写Makefile>步骤2：编写Makefile</a></li><li><a href=#%e6%ad%a5%e9%aa%a43%e7%bc%96%e8%af%91%e8%bf%90%e8%a1%8c aria-label=步骤3：编译运行>步骤3：编译运行</a></li><li><a href=#%e6%ad%a5%e9%aa%a44%e7%bc%96%e5%86%99makefile%e4%bd%bf%e7%94%a8%e5%8f%98%e9%87%8f aria-label=步骤4：编写Makefile（使用变量）>步骤4：编写Makefile（使用变量）</a></li><li><a href=#%e6%ad%a5%e9%aa%a45%e7%bc%96%e5%86%99makefile%e7%89%88%e6%9c%ac3 aria-label=步骤5：编写Makefile（版本3）>步骤5：编写Makefile（版本3）</a></li><li><a href=#%e6%ad%a5%e9%aa%a46%e6%b5%8b%e8%af%95makefile%e4%b8%aa%e7%9b%ae%e6%a0%87 aria-label=步骤6：测试Makefile个目标>步骤6：测试Makefile个目标</a></li></ul></li></ul></li><li><a href=#%e4%b8%89%e6%80%9d%e8%80%83%e9%a2%98 aria-label=三、思考题>三、思考题</a><ul><li><a href=#1--%e8%84%9a%e6%9c%ac-1-%e9%99%a4-ifelif-%e5%a4%96%e8%83%bd%e5%90%a6%e7%94%a8-case-%e8%af%ad%e5%8f%a5%e6%94%b9%e5%86%99%e8%af%b7%e7%bb%99%e5%87%ba%e6%a0%b8%e5%bf%83%e5%86%99%e6%b3%95 aria-label="1.  脚本 1 除 if/elif 外，能否用 case 语句改写？请给出核心写法。">1. 脚本 1 除 if/elif 外，能否用 case 语句改写？请给出核心写法。</a></li><li><a href=#2-%e8%84%9a%e6%9c%ac-2-%e4%b8%ad-tee--a-%e7%9a%84%e4%bd%9c%e7%94%a8%e6%98%af%e4%bb%80%e4%b9%88%e5%a6%82%e6%9e%9c%e5%8f%aa%e7%94%a8--%e6%88%96--%e9%87%8d%e5%ae%9a%e5%90%91%e4%bc%9a%e4%b8%a2%e5%a4%b1%e5%b1%8f%e5%b9%95%e8%be%93%e5%87%ba%e8%bf%98%e6%98%af%e4%b8%a2%e5%a4%b1%e6%96%87%e4%bb%b6%e5%86%99%e5%85%a5 aria-label="2. 脚本 2 中 tee -a 的作用是什么？如果只用 > 或 >> 重定向，会丢失屏幕输出还是丢失文件写入？">2. 脚本 2 中 tee -a 的作用是什么？如果只用 > 或 >> 重定向，会丢失屏幕输出还是丢失文件写入？</a></li><li><a href=#3-%e8%8b%a5%e8%a6%81%e8%ae%a9%e5%a4%87%e4%bb%bd%e5%90%8c%e6%97%b6%e7%94%9f%e6%88%90%e5%8e%8b%e7%bc%a9%e5%8c%85targz%e8%80%8c%e4%b8%8d%e6%98%af%e5%a4%8d%e5%88%b6%e5%89%af%e6%9c%ac%e5%ba%94%e6%8a%8a-cp--r-%e6%9b%bf%e6%8d%a2%e6%88%90%e4%bb%80%e4%b9%88%e5%91%bd%e4%bb%a4 aria-label="3. 若要让备份同时生成压缩包（.tar.gz）而不是复制副本，应把 cp -r 替换成什么命令？">3. 若要让备份同时生成压缩包（.tar.gz）而不是复制副本，应把 cp -r 替换成什么命令？</a></li><li><a href=#4-%e5%a6%82%e4%bd%95%e5%9c%a8%e8%84%9a%e6%9c%ac%e4%b8%ad%e5%8a%a0%e5%85%a5%e5%8f%82%e6%95%b0%e4%b8%aa%e6%95%b0%e6%a3%80%e6%9f%a5%e5%bd%93%e6%b2%a1%e6%9c%89%e4%bc%a0%e5%85%a5%e4%bb%bb%e4%bd%95%e5%be%85%e5%a4%87%e4%bb%bd%e6%96%87%e4%bb%b6%e6%97%b6%e6%8f%90%e7%a4%ba%e7%94%a8%e6%b3%95%e5%b9%b6%e9%80%80%e5%87%ba aria-label="4. 如何在脚本中加入「参数个数检查」：当没有传入任何待备份文件时，提示用法并退出？">4. 如何在脚本中加入「参数个数检查」：当没有传入任何待备份文件时，提示用法并退出？</a></li></ul></li></ul></li></ul></div></details><div class="post-content md-content"><h2 id=实验三-linux-shell-编程及makefile实践>实验三 Linux Shell 编程及Makefile实践<a hidden class=anchor aria-hidden=true href=#实验三-linux-shell-编程及makefile实践>#</a></h2><h3 id=一实验目的>一、实验目的<a hidden class=anchor aria-hidden=true href=#一实验目的>#</a></h3><p>1、掌握在Linux下用vim编写Bash Shell 脚本的基本流程（新建、编辑、保存、赋予权限、运行）；</p><p>2、理解并运行Shell的条件半段（if/elif/else）与case语句；</p><p>3、掌握read读取键盘输入、date生成时间戳、文件与目录操作等常用语法；</p><p>4、学会把程序运行信息输出到屏幕并同时写入带日期的日志文件；</p><p>5、掌握for循环遍历命令行参数的方法；</p><p>6、培养脚本调试（bash -x）与打包交付的实验习惯。</p><h3 id=二实验内容与步骤>二、实验内容与步骤<a hidden class=anchor aria-hidden=true href=#二实验内容与步骤>#</a></h3><h4 id=一shell脚本编程>（一）Shell脚本编程<a hidden class=anchor aria-hidden=true href=#一shell脚本编程>#</a></h4><h5 id=1脚本1age_roomsh年龄分房>1、脚本1：age_room.sh（年龄分房）<a hidden class=anchor aria-hidden=true href=#1脚本1age_roomsh年龄分房>#</a></h5><p>步骤1：创建并编写脚本</p><pre tabindex=0><code>vim age_room.sh
+</code></pre><p>步骤2：编辑脚本内容如下</p><pre tabindex=0><code>#!/bin/bash
+# 功能：从键盘读取年龄，按年龄段分配到对应房间
+# 作者：实验三
+# 日期：2026 年 9 月
+clear
+echo &#34;=====================================&#34;
+echo &#34; 欢迎使用年龄分房系统&#34;
+echo &#34;=====================================&#34;
+read -p &#34;Input your age！ &#34; age
+# 判断年龄是否为正整数
+if ! [[&#34;$age&#34;=~^[0-9]+$]]; then
+ 	echo &#34;错误：请输入有效的数字！&#34;
+ 	exit 1
+fi
+if [ &#34;$age&#34; -ge 20 ] &amp;&amp; [ &#34;$age&#34; -le 29 ]; then
+	echo &#34;Please go to room 101！&#34;
+elif [ &#34;$age&#34; -ge 30 ] &amp;&amp; [ &#34;$age&#34; -le 39 ]; then
+	echo &#34;Please go to room 201！&#34;
+elif [ &#34;$age&#34; -ge 40 ] &amp;&amp; [ &#34;$age&#34; -le 49 ]; then
+	echo &#34;Please go to room 301！&#34;
+elif [ &#34;$age&#34; -ge 50 ] &amp;&amp; [ &#34;$age&#34; -le 59 ]; then
+	echo &#34;Please go to room 401！&#34;
+elif [ &#34;$age&#34; -ge 60 ] &amp;&amp; [ &#34;$age&#34; -le 69 ]; then
+	echo &#34;Please go to room 501！&#34;
+else
+ 	echo &#34;Please wait at the door！&#34;
+fi
+</code></pre><p><img alt=image-20261124220017642 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124220017642.png></p><p>步骤3：赋予执行权限运行</p><pre tabindex=0><code>chmod +x age_room.sh
+./age_room.sh
+</code></pre><p>步骤4：测试不同年龄段</p><table><thead><tr><th style=text-align:center>输入年龄</th><th style=text-align:center>预期输出</th></tr></thead><tbody><tr><td style=text-align:center>25</td><td style=text-align:center>Please go to room 101!</td></tr><tr><td style=text-align:center>35</td><td style=text-align:center>Please go to room 201!</td></tr><tr><td style=text-align:center>45</td><td style=text-align:center>Please go to room 301!</td></tr><tr><td style=text-align:center>55</td><td style=text-align:center>Please go to room 401!</td></tr><tr><td style=text-align:center>65</td><td style=text-align:center>Please go to room 501!</td></tr><tr><td style=text-align:center>18</td><td style=text-align:center>Please wait at the door!</td></tr><tr><td style=text-align:center>70</td><td style=text-align:center>Please wait at the door!</td></tr><tr><td style=text-align:center>abc</td><td style=text-align:center>错误：请输入有效的数字！</td></tr></tbody></table><p><img alt=image-20261124220313076 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124220313076.png></p><p><img alt=image-20261124220250573 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124220250573.png></p><p><img alt=image-20261124220659559 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124220659559.png></p><h5 id=2脚本2test2_backupsh>2、脚本2：test2_backup.sh<a hidden class=anchor aria-hidden=true href=#2脚本2test2_backupsh>#</a></h5><p>步骤1：创建并编写脚本</p><pre tabindex=0><code>vim test2_backup.sh
+</code></pre><p>步骤2：编辑脚本内容如下：</p><pre tabindex=0><code>#!/bin/bash
+# 脚本2：备份指定的文件/目录，并记录带日期的日志
+# 功能：遍历所有传入参数，对存在的文件/目录进行备份，不存在则记录失败
+# 作者：黄明铚 实验三
+# 日期： 2026年10月22日
+
+LOG_DIR=&#34;./backup_logs&#34;
+mkdir -p &#34;$LOG_DIR&#34;
+
+TS=$(date +&#34;%Y-%m-%d-%H-%M-%S&#34;)
+LOG_FILE=&#34;$LOG_DIR/$TS.log&#34;
+
+echo &#34;Backup Process Begins&#34; | tee -a &#34;$LOG_FILE&#34;
+
+for item in &#34;$@&#34;; do
+    if [ -e &#34;$item&#34; ]; then
+        cp -r &#34;$item&#34; &#34;${item}.bak.$TS&#34;
+        echo &#34;$TS SUCCESS in backup file/directory($item)&#34; | tee -a &#34;$LOG_FILE&#34;
+    else
+        echo &#34;$TS FAILED: $item not found&#34; | tee -a &#34;$LOG_FILE&#34;
+    fi
+done
+echo &#34;Backup Process Ends&#34; | tee -a &#34;$LOG_FILE&#34;
+</code></pre><p><img alt=image-20261124221415953 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124221415953.png></p><p>步骤3：赋予执行权限</p><pre tabindex=0><code>chmod +x test2_backup.sh
+</code></pre><p>步骤4：准备测试数据并运行</p><pre tabindex=0><code># 创建测试文件/目录
+mkdir -p test_dir
+touch file2.c
+</code></pre><pre tabindex=0><code># 运行备份脚本
+./test2_backup.sh test_dir file2.c
+</code></pre><p>预期输出：</p><pre tabindex=0><code>Backup Process Begins
+........
+Backup Process Ends
+</code></pre><p><img alt=image-20261124221146662 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124221146662.png></p><p>步骤5：查看备份结果</p><pre tabindex=0><code># 查看生成的备份文件
+ls -la | grep &#34;bak&#34;
+# 查看日志文件
+cat backup_logs/*.log
+</code></pre><p><img alt=image-20261124221349484 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124221349484.png></p><h5 id=3脚本调试联系>3、脚本调试联系<a hidden class=anchor aria-hidden=true href=#3脚本调试联系>#</a></h5><p>1.使用bash -x 进行脚本调试</p><pre tabindex=0><code># 调试模式运行脚本1
+bash -x age_room.sh
+</code></pre><pre tabindex=0><code># 调试模式运行脚本2
+bash -x test2_backup.sh test_dir file2.c
+</code></pre><p><img alt=image-20261124221900851 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124221900851.png></p><p><img alt=image-20261124222003710 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124222003710.png></p><p>2.使用case语句改写脚本1</p><pre tabindex=0><code>#!/bin/bash
+# age_room.sh 使用 case 改写
+clear
+
+read -p &#34;Input your age: &#34; age
+case &#34;$age&#34; in
+    2[0-9]) echo &#34;Please go to room 101!&#34; ;;
+    3[0-9]) echo &#34;Please go to room 201!&#34; ;;
+    4[0-9]) echo &#34;Please go to room 301!&#34; ;;
+    5[0-9]) echo &#34;Please go to room 401!&#34; ;;
+    6[0-9]) echo &#34;Please go to room 501!&#34; ;;
+    *)      echo &#34;Please wait at the door!&#34; ;;
+esac
+</code></pre><p><img alt=image-20261124222346652 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124222346652.png></p><h4 id=二makefile-实践>（二）Makefile 实践<a hidden class=anchor aria-hidden=true href=#二makefile-实践>#</a></h4><h5 id=步骤1准备c语言源文件>步骤1：准备C语言源文件<a hidden class=anchor aria-hidden=true href=#步骤1准备c语言源文件>#</a></h5><p>创建三个简单的C文件用于演示Makefile编译：</p><p>文件一（<strong>main.c</strong>）：</p><pre tabindex=0><code>#include &lt;stdio.h&gt;
+#include &#34;hello.h&#34;
+
+int main() {
+    printf(&#34;=========================================\n&#34;);
+    printf(&#34;          Makefile 实践演示\n&#34;);
+    printf(&#34;=========================================\n&#34;);
+    printf(&#34;Hello, World!\n&#34;);
+    print_hello();
+    printf(&#34;=========================================\n&#34;);
+    return 0;
+}
+</code></pre><p><img alt=image-20261124223325967 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124223325967.png></p><p>文件二（<strong>hello.c</strong>）：</p><pre tabindex=0><code>#include &lt;stdio.h&gt;
+#include &#34;hello.h&#34;
+
+void print_hello() {
+    printf(&#34;Welcome to Makefile practice!\n&#34;);
+    printf(&#34;This program is built with Makefile.\n&#34;);
+}
+</code></pre><p><img alt=image-20261124223412085 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124223412085.png></p><p>文件三（<strong>hello.h</strong>）：</p><pre tabindex=0><code>#ifndef HELLO_H
+#define HELLO_H
+
+void print_hello();
+
+#endif
+</code></pre><p><img alt=image-20261124223452128 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124223452128.png></p><h5 id=步骤2编写makefile>步骤2：编写Makefile<a hidden class=anchor aria-hidden=true href=#步骤2编写makefile>#</a></h5><pre tabindex=0><code>vim Makefile
+</code></pre><pre tabindex=0><code># ==========================================================
+# Makefile - 基础版本
+# 功能：编译 hello 程序
+# ==========================================================
+
+# 目标: 依赖
+# 命令
+
+hello: main.o hello.o
+	gcc -o hello main.o hello.o
+
+main.o: main.c hello.h
+	gcc -c main.c
+
+hello.o: hello.c hello.h
+	gcc -c hello.c
+
+clean:
+	rm -f hello main.o hello.o
+
+.PHONY: clean
+</code></pre><p><img alt=image-20261124223535397 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124223535397.png></p><h5 id=步骤3编译运行>步骤3：编译运行<a hidden class=anchor aria-hidden=true href=#步骤3编译运行>#</a></h5><pre tabindex=0><code># 执行编译
+make
+# 查看生成的文件
+ls -la
+# 运行程序
+./hello
+# 清理目标文件
+make clean
+</code></pre><p><img alt=image-2026112422363354 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124223633540.png></p><p><img alt=image-20261124223843454 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124223843454.png></p><p><img alt=image-20261124223724318 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124223724318.png></p><p><img alt=image-20261124223922673 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124223922673.png></p><h5 id=步骤4编写makefile使用变量>步骤4：编写Makefile（使用变量）<a hidden class=anchor aria-hidden=true href=#步骤4编写makefile使用变量>#</a></h5><pre tabindex=0><code># ==========================================================
+# Makefile - 使用变量
+# ==========================================================
+
+CC = gcc
+CFLAGS = -Wall -g -O2
+LDFLAGS = -lm
+TARGET = hello
+OBJS = main.o hello.o
+
+all: $(TARGET)
+
+$(TARGET): $(OBJS)
+	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
+
+%.o: %.c hello.h
+	$(CC) $(CFLAGS) -c $&lt; -o $@
+
+clean:
+	rm -f $(TARGET) $(OBJS)
+
+.PHONY: all clean
+</code></pre><p><img alt=image-20261125113443509 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125113443509.png></p><p>随后进行编译运行：</p><p><img alt=image-20261125113830191 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125113830191.png></p><p><img alt=image-20261125113853765 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125113853765.png></p><p><img alt=image-20261125113925839 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125113925839.png></p><p><img alt=image-20261125114148048 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125114148048.png></p><h5 id=步骤5编写makefile版本3>步骤5：编写Makefile（版本3）<a hidden class=anchor aria-hidden=true href=#步骤5编写makefile版本3>#</a></h5><pre tabindex=0><code># ==========================================================
+# Makefile - 增强版（完整功能）
+# ==========================================================
+# -------- 变量定义 --------
+CC = gcc
+CFLAGS = -Wall -g -O2
+LDFLAGS = -lm
+TARGET = hello
+SRCS = main.c hello.c
+OBJS = $(SRCS:.c=.o)
+DEPS = hello.h
+VERSION = 1.0
+
+# -------- 默认目标 --------
+all: $(TARGET)
+
+# -------- 链接 --------
+$(TARGET): $(OBJS)
+	@echo &#34;=========================================&#34;
+	@echo &#34; 开始链接 $(TARGET) (版本 $(VERSION))&#34;
+	@echo &#34;=========================================&#34;
+	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
+	@echo &#34;编译完成！运行 ./$(TARGET) 查看结果&#34;
+
+# -------- 编译 --------
+%.o: %.c $(DEPS)
+	@echo &#34;编译 $&lt; ...&#34;
+	$(CC) $(CFLAGS) -c $&lt; -o $@
+
+# -------- 运行 --------
+run: $(TARGET)
+	@echo &#34;=========================================&#34;
+	@echo &#34; 运行 $(TARGET)&#34;
+	@echo &#34;=========================================&#34;
+	./$(TARGET)
+	
+# -------- 清理 --------
+clean:
+	@echo &#34;清理编译文件...&#34;
+	rm -f $(TARGET) $(OBJS)
+	@echo &#34;清理完成！&#34;
+
+# -------- 彻底清理（包含备份文件和日志） --------
+distclean: clean
+	@echo &#34;彻底清理...&#34;
+	rm -f *.bak.*
+	rm -rf backup_logs/
+	@echo &#34;彻底清理完成！&#34;
+
+# -------- 查看依赖关系 --------
+depends:
+	@echo &#34;源文件: $(SRCS)&#34;
+	@echo &#34;目标文件: $(OBJS)&#34;
+	@echo &#34;依赖文件: $(DEPS)&#34;
+	@echo &#34;最终目标: $(TARGET)&#34;
+
+# -------- 帮助信息 --------
+help:
+	@echo &#34;=========================================&#34;
+	@echo &#34; $(TARGET) Makefile 使用帮助&#34;
+	@echo &#34;=========================================&#34;
+	@echo &#34;可用目标:&#34;
+	@echo &#34;  make all       - 编译程序（默认）&#34;
+	@echo &#34;  make run       - 编译并运行&#34;
+	@echo &#34;  make clean     - 清理编译文件&#34;
+	@echo &#34;  make distclean - 彻底清理（含备份）&#34;
+	@echo &#34;  make depends   - 查看依赖关系&#34;
+	@echo &#34;  make help      - 显示此帮助&#34;
+	@echo &#34;=========================================&#34;
+
+# -------- 伪目标声明 --------
+.PHONY: all run clean distclean depends help
+</code></pre><p><img alt=image-20261125114746726 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125114746726.png></p><h5 id=步骤6测试makefile个目标>步骤6：测试Makefile个目标<a hidden class=anchor aria-hidden=true href=#步骤6测试makefile个目标>#</a></h5><pre tabindex=0><code>#显示帮助
+make help
+#编译程序
+make all
+#编译并运行
+make run
+#查看依赖关系
+make depends
+#清理
+make clean
+#彻底清理
+make distclean
+</code></pre><p><img alt=image-20261125115635968 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125115635968.png></p><h3 id=三思考题>三、思考题<a hidden class=anchor aria-hidden=true href=#三思考题>#</a></h3><h4 id=1--脚本-1-除-ifelif-外能否用-case-语句改写请给出核心写法>1. 脚本 1 除 if/elif 外，能否用 case 语句改写？请给出核心写法。<a hidden class=anchor aria-hidden=true href=#1--脚本-1-除-ifelif-外能否用-case-语句改写请给出核心写法>#</a></h4><p>答：可以。使用 <code>case</code> 语句改写多分支判断时，代码结构会比 <code>if/elif</code> 更加清晰。但需要注意，<code>case</code> 语句使用的是 Shell 通配符，而不是正则表达式，因此范围匹配要写成 <code>2[0-9]</code> 的形式。</p><p><strong>核心写法如下：</strong></p><pre tabindex=0><code>case &#34;$age&#34; in
+    2[0-9]) echo &#34;Please go to room 101!&#34; ;;
+    3[0-9]) echo &#34;Please go to room 201!&#34; ;;
+    4[0-9]) echo &#34;Please go to room 301!&#34; ;;
+    5[0-9]) echo &#34;Please go to room 401!&#34; ;;
+    6[0-9]) echo &#34;Please go to room 501!&#34; ;;
+    *)      echo &#34;Please wait at the door!&#34; ;;
+esac
+</code></pre><h4 id=2-脚本-2-中-tee--a-的作用是什么如果只用--或--重定向会丢失屏幕输出还是丢失文件写入>2. 脚本 2 中 <code>tee -a</code> 的作用是什么？如果只用 <code>></code> 或 <code>>></code> 重定向，会丢失屏幕输出还是丢失文件写入？<a hidden class=anchor aria-hidden=true href=#2-脚本-2-中-tee--a-的作用是什么如果只用--或--重定向会丢失屏幕输出还是丢失文件写入>#</a></h4><p>答：</p><ul><li><strong><code>tee -a</code> 的作用</strong>：<code>tee</code> 命令相当于一个“T型管道”，它能把标准输入的数据<strong>同时</strong>输出到两个地方：一是<strong>终端屏幕</strong>（方便你实时看到），二是<strong>文件</strong>（写入日志）。<code>-a</code> 参数表示 <strong>Append（追加）</strong>，即以追加模式写入文件，不会覆盖原有内容。</li><li><strong>如果只用 <code>></code> 或 <code>>></code></strong>：<strong>会丢失屏幕输出</strong>。<ul><li><code>></code>（覆盖）或 <code>>></code>（追加）是 Linux 的重定向操作符，它们会把命令的输出强行“重定向”并保存到文件中，屏幕上就什么都看不到了。</li><li>只有配合 <code>tee</code> 命令，才能在写入文件的同时，保留终端屏幕的实时显示。</li></ul></li></ul><h4 id=3-若要让备份同时生成压缩包targz而不是复制副本应把-cp--r-替换成什么命令>3. 若要让备份同时生成压缩包（<code>.tar.gz</code>）而不是复制副本，应把 <code>cp -r</code> 替换成什么命令？<a hidden class=anchor aria-hidden=true href=#3-若要让备份同时生成压缩包targz而不是复制副本应把-cp--r-替换成什么命令>#</a></h4><p>答：应替换为 <code>tar</code> 命令。</p><h4 id=4-如何在脚本中加入参数个数检查当没有传入任何待备份文件时提示用法并退出>4. 如何在脚本中加入「参数个数检查」：当没有传入任何待备份文件时，提示用法并退出？<a hidden class=anchor aria-hidden=true href=#4-如何在脚本中加入参数个数检查当没有传入任何待备份文件时提示用法并退出>#</a></h4><p>答：可以使用 Shell 内置的特殊变量 <strong><code>$#</code></strong> 来检查传入参数的个数。如果 <code>$#</code> 等于 0，说明用户没有传任何参数。可以使用 <code>if</code> 语句进行判断并退出，具体写法如下所示：</p><pre tabindex=0><code># 检查参数个数，$# 表示传入参数的个数
+if [ &#34;$#&#34; -eq 0 ]; then
+    echo &#34;错误：未提供待备份的文件或目录！&#34;
+    echo &#34;用法: $0 &lt;文件1&gt; [文件2] ...&#34;
+    exit 1
+fi
+</code></pre></div><footer class=post-footer><ul class=post-tags><li><a href=https://Mosfei.github.io/profile/tags/%E6%96%87%E4%BB%B6%E7%AE%A1%E7%90%86/>文件管理</a></li><li><a href=https://Mosfei.github.io/profile/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/>命令行</a></li></ul><nav class=paginav><a class=prev href=https://Mosfei.github.io/profile/posts/lab-1/><span class=title>« Prev</span>
+<span>实验一：Linux安装及基本命令练习</span></a></nav><ul class=share-buttons><li><a target=_blank rel="noopener noreferrer" aria-label="share 实验三 Linux Shell 编程及Makefile实践 on x" href="https://x.com/intent/tweet/?text=%e5%ae%9e%e9%aa%8c%e4%b8%89%20Linux%20Shell%20%e7%bc%96%e7%a8%8b%e5%8f%8aMakefile%e5%ae%9e%e8%b7%b5&amp;url=https%3a%2f%2fMosfei.github.io%2fprofile%2fposts%2flab-3%2f&amp;hashtags=%e6%96%87%e4%bb%b6%e7%ae%a1%e7%90%86%2c%e5%91%bd%e4%bb%a4%e8%a1%8c"><svg viewBox="0 0 512 512" height="30" width="30" fill="currentColor"><path d="M512 62.554V449.446C512 483.97 483.97 512 449.446 512H62.554C28.03 512 0 483.97.0 449.446V62.554C0 28.03 28.029.0 62.554.0H449.446C483.971.0 512 28.03 512 62.554zM269.951 190.75 182.567 75.216H56L207.216 272.95 63.9 436.783h61.366L235.9 310.383l96.667 126.4H456L298.367 228.367l134-153.151H371.033zM127.633 110h36.468l219.38 290.065H349.5z"/></svg></a></li><li><a target=_blank rel="noopener noreferrer" aria-label="share 实验三 Linux Shell 编程及Makefile实践 on linkedin" href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3a%2f%2fMosfei.github.io%2fprofile%2fposts%2flab-3%2f&amp;title=%e5%ae%9e%e9%aa%8c%e4%b8%89%20Linux%20Shell%20%e7%bc%96%e7%a8%8b%e5%8f%8aMakefile%e5%ae%9e%e8%b7%b5&amp;summary=%e5%ae%9e%e9%aa%8c%e4%b8%89%20Linux%20Shell%20%e7%bc%96%e7%a8%8b%e5%8f%8aMakefile%e5%ae%9e%e8%b7%b5&amp;source=https%3a%2f%2fMosfei.github.io%2fprofile%2fposts%2flab-3%2f"><svg viewBox="0 0 512 512" height="30" width="30" fill="currentColor"><path d="M449.446.0C483.971.0 512 28.03 512 62.554v386.892C512 483.97 483.97 512 449.446 512H62.554c-34.524.0-62.554-28.03-62.554-62.554V62.554c0-34.524 28.029-62.554 62.554-62.554h386.892zM160.461 423.278V197.561h-75.04v225.717h75.04zm270.539.0V293.839c0-69.333-37.018-101.586-86.381-101.586-39.804.0-57.634 21.891-67.617 37.266v-31.958h-75.021c.995 21.181.0 225.717.0 225.717h75.02V297.222c0-6.748.486-13.492 2.474-18.315 5.414-13.475 17.767-27.434 38.494-27.434 27.135.0 38.007 20.707 38.007 51.037v120.768H431zM123.448 88.722C97.774 88.722 81 105.601 81 127.724c0 21.658 16.264 39.002 41.455 39.002h.484c26.165.0 42.452-17.344 42.452-39.002-.485-22.092-16.241-38.954-41.943-39.002z"/></svg></a></li><li><a target=_blank rel="noopener noreferrer" aria-label="share 实验三 Linux Shell 编程及Makefile实践 on reddit" href="https://reddit.com/submit?url=https%3a%2f%2fMosfei.github.io%2fprofile%2fposts%2flab-3%2f&title=%e5%ae%9e%e9%aa%8c%e4%b8%89%20Linux%20Shell%20%e7%bc%96%e7%a8%8b%e5%8f%8aMakefile%e5%ae%9e%e8%b7%b5"><svg viewBox="0 0 512 512" height="30" width="30" fill="currentColor"><path d="M449.446.0C483.971.0 512 28.03 512 62.554v386.892C512 483.97 483.97 512 449.446 512H62.554c-34.524.0-62.554-28.03-62.554-62.554V62.554c0-34.524 28.029-62.554 62.554-62.554h386.892zM446 265.638c0-22.964-18.616-41.58-41.58-41.58-11.211.0-21.361 4.457-28.841 11.666-28.424-20.508-67.586-33.757-111.204-35.278l18.941-89.121 61.884 13.157c.756 15.734 13.642 28.29 29.56 28.29 16.407.0 29.706-13.299 29.706-29.701.0-16.403-13.299-29.702-29.706-29.702-11.666.0-21.657 6.792-26.515 16.578l-69.105-14.69c-1.922-.418-3.939-.042-5.585 1.036-1.658 1.073-2.811 2.761-3.224 4.686l-21.152 99.438c-44.258 1.228-84.046 14.494-112.837 35.232-7.468-7.164-17.589-11.591-28.757-11.591-22.965.0-41.585 18.616-41.585 41.58.0 16.896 10.095 31.41 24.568 37.918-.639 4.135-.99 8.328-.99 12.576.0 63.977 74.469 115.836 166.33 115.836s166.334-51.859 166.334-115.836c0-4.218-.347-8.387-.977-12.493 14.564-6.47 24.735-21.034 24.735-38.001zM326.526 373.831c-20.27 20.241-59.115 21.816-70.534 21.816-11.428.0-50.277-1.575-70.522-21.82-3.007-3.008-3.007-7.882.0-10.889 3.003-2.999 7.882-3.003 10.885.0 12.777 12.781 40.11 17.317 59.637 17.317 19.522.0 46.86-4.536 59.657-17.321 3.016-2.999 7.886-2.995 10.885.008 3.008 3.011 3.003 7.882-.008 10.889zm-5.23-48.781c-16.373.0-29.701-13.324-29.701-29.698.0-16.381 13.328-29.714 29.701-29.714 16.378.0 29.706 13.333 29.706 29.714.0 16.374-13.328 29.698-29.706 29.698zM160.91 295.348c0-16.381 13.328-29.71 29.714-29.71 16.369.0 29.689 13.329 29.689 29.71.0 16.373-13.32 29.693-29.689 29.693-16.386.0-29.714-13.32-29.714-29.693z"/></svg></a></li><li><a target=_blank rel="noopener noreferrer" aria-label="share 实验三 Linux Shell 编程及Makefile实践 on facebook" href="https://facebook.com/sharer/sharer.php?u=https%3a%2f%2fMosfei.github.io%2fprofile%2fposts%2flab-3%2f"><svg viewBox="0 0 512 512" height="30" width="30" fill="currentColor"><path d="M449.446.0C483.971.0 512 28.03 512 62.554v386.892C512 483.97 483.97 512 449.446 512H342.978V319.085h66.6l12.672-82.621h-79.272v-53.617c0-22.603 11.073-44.636 46.58-44.636H425.6v-70.34s-32.71-5.582-63.982-5.582c-65.288.0-107.96 39.569-107.96 111.204v62.971h-72.573v82.621h72.573V512h-191.104c-34.524.0-62.554-28.03-62.554-62.554V62.554c0-34.524 28.029-62.554 62.554-62.554h386.892z"/></svg></a></li><li><a target=_blank rel="noopener noreferrer" aria-label="share 实验三 Linux Shell 编程及Makefile实践 on whatsapp" href="https://api.whatsapp.com/send?text=%e5%ae%9e%e9%aa%8c%e4%b8%89%20Linux%20Shell%20%e7%bc%96%e7%a8%8b%e5%8f%8aMakefile%e5%ae%9e%e8%b7%b5%20-%20https%3a%2f%2fMosfei.github.io%2fprofile%2fposts%2flab-3%2f"><svg viewBox="0 0 512 512" height="30" width="30" fill="currentColor"><path d="M449.446.0C483.971.0 512 28.03 512 62.554v386.892C512 483.97 483.97 512 449.446 512H62.554c-34.524.0-62.554-28.03-62.554-62.554V62.554c0-34.524 28.029-62.554 62.554-62.554h386.892zm-58.673 127.703c-33.842-33.881-78.847-52.548-126.798-52.568-98.799.0-179.21 80.405-179.249 179.234-.013 31.593 8.241 62.428 23.927 89.612l-25.429 92.884 95.021-24.925c26.181 14.28 55.659 21.807 85.658 21.816h.074c98.789.0 179.206-80.413 179.247-179.243.018-47.895-18.61-92.93-52.451-126.81zM263.976 403.485h-.06c-26.734-.01-52.954-7.193-75.828-20.767l-5.441-3.229-56.386 14.792 15.05-54.977-3.542-5.637c-14.913-23.72-22.791-51.136-22.779-79.287.033-82.142 66.867-148.971 149.046-148.971 39.793.014 77.199 15.531 105.329 43.692 28.128 28.16 43.609 65.592 43.594 105.4-.034 82.149-66.866 148.983-148.983 148.984zm81.721-111.581c-4.479-2.242-26.499-13.075-30.604-14.571-4.105-1.495-7.091-2.241-10.077 2.241-2.986 4.483-11.569 14.572-14.182 17.562-2.612 2.988-5.225 3.364-9.703 1.12-4.479-2.241-18.91-6.97-36.017-22.23C231.8 264.15 222.81 249.484 220.198 245s-.279-6.908 1.963-9.14c2.016-2.007 4.48-5.232 6.719-7.847 2.24-2.615 2.986-4.484 4.479-7.472 1.493-2.99.747-5.604-.374-7.846-1.119-2.241-10.077-24.288-13.809-33.256-3.635-8.733-7.327-7.55-10.077-7.688-2.609-.13-5.598-.158-8.583-.158-2.986.0-7.839 1.121-11.944 5.604-4.105 4.484-15.675 15.32-15.675 37.364.0 22.046 16.048 43.342 18.287 46.332 2.24 2.99 31.582 48.227 76.511 67.627 10.685 4.615 19.028 7.371 25.533 9.434 10.728 3.41 20.492 2.929 28.209 1.775 8.605-1.285 26.499-10.833 30.231-21.295 3.732-10.464 3.732-19.431 2.612-21.298-1.119-1.869-4.105-2.99-8.583-5.232z"/></svg></a></li><li><a target=_blank rel="noopener noreferrer" aria-label="share 实验三 Linux Shell 编程及Makefile实践 on telegram" href="https://telegram.me/share/url?text=%e5%ae%9e%e9%aa%8c%e4%b8%89%20Linux%20Shell%20%e7%bc%96%e7%a8%8b%e5%8f%8aMakefile%e5%ae%9e%e8%b7%b5&amp;url=https%3a%2f%2fMosfei.github.io%2fprofile%2fposts%2flab-3%2f"><svg viewBox="2 2 28 28" height="30" width="30" fill="currentColor"><path d="M26.49 29.86H5.5a3.37 3.37.0 01-2.47-1 3.35 3.35.0 01-1-2.47V5.48A3.36 3.36.0 013 3 3.37 3.37.0 015.5 2h21A3.38 3.38.0 0129 3a3.36 3.36.0 011 2.46V26.37a3.35 3.35.0 01-1 2.47 3.38 3.38.0 01-2.51 1.02zm-5.38-6.71a.79.79.0 00.85-.66L24.73 9.24a.55.55.0 00-.18-.46.62.62.0 00-.41-.17q-.08.0-16.53 6.11a.59.59.0 00-.41.59.57.57.0 00.43.52l4 1.24 1.61 4.83a.62.62.0 00.63.43.56.56.0 00.4-.17L16.54 20l4.09 3A.9.9.0 0021.11 23.15zM13.8 20.71l-1.21-4q8.72-5.55 8.78-5.55c.15.0.23.0.23.16a.18.18.0 010 .06s-2.51 2.3-7.52 6.8z"/></svg></a></li><li><a target=_blank rel="noopener noreferrer" aria-label="share 实验三 Linux Shell 编程及Makefile实践 on ycombinator" href="https://news.ycombinator.com/submitlink?t=%e5%ae%9e%e9%aa%8c%e4%b8%89%20Linux%20Shell%20%e7%bc%96%e7%a8%8b%e5%8f%8aMakefile%e5%ae%9e%e8%b7%b5&u=https%3a%2f%2fMosfei.github.io%2fprofile%2fposts%2flab-3%2f"><svg width="30" height="30" viewBox="0 0 512 512" fill="currentColor"><path d="M449.446.0C483.971.0 512 28.03 512 62.554V449.446C512 483.97 483.97 512 449.446 512H62.554C28.03 512 0 483.97.0 449.446V62.554C0 28.03 28.029.0 62.554.0H449.446zM183.8767 87.9921h-62.034L230.6673 292.4508V424.0079h50.6655V292.4508L390.1575 87.9921H328.1233L256 238.2489z"/></svg></a></li></ul></footer></article></main><footer class=footer><span>&copy; 2026 <a href=https://Mosfei.github.io/profile/>hmz的个人博客</a></span> ·
+<span>Powered by
+<a href="https://gohugo.io/?utm_source=papermod" rel=noopener target=_blank>Hugo</a> &
+<a href=https://github.com/adityatelange/hugo-PaperMod/ rel=noopener target=_blank>PaperMod</a></span></footer><a href=#top id=top-link class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey=g><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+</a><script>let menu=document.getElementById("menu");if(menu){const e=localStorage.getItem("menu-scroll-position");e&&(menu.scrollLeft=parseInt(e,10));let t;menu.addEventListener("scroll",function(){clearTimeout(t),t=setTimeout(function(){localStorage.setItem("menu-scroll-position",menu.scrollLeft)},150)},{passive:!0})}document.querySelectorAll('a[href^="#"]').forEach(e=>{e.addEventListener("click",function(e){e.preventDefault();var n=this.getAttribute("href").substr(1);const t=document.querySelector(`[id='${decodeURIComponent(n)}']`);window.matchMedia("(prefers-reduced-motion: reduce)").matches?t.scrollIntoView():t.scrollIntoView({behavior:"smooth"}),t.tabIndex<0&&!t.hasAttribute("tabindex")&&t.setAttribute("tabindex","-1"),t.focus({preventScroll:!0}),n==="top"?history.replaceState(null,null," "):history.pushState(null,null,`#${n}`)})})</script><script>var toplink=document.getElementById("top-link"),scrollTicking=!1;window.addEventListener("scroll",function(){if(scrollTicking)return;scrollTicking=!0,requestAnimationFrame(function(){const e=window.innerHeight,t=document.body.scrollTop>e||document.documentElement.scrollTop>e;toplink.classList.toggle("hidden",!t),scrollTicking=!1})},{passive:!0})</script><script>document.getElementById("theme-toggle").addEventListener("click",()=>{const e=document.querySelector("html");e.dataset.theme==="dark"?(e.dataset.theme="light",localStorage.setItem("pref-theme","light")):(e.dataset.theme="dark",localStorage.setItem("pref-theme","dark"))})</script><script>document.querySelectorAll("pre > code").forEach(e=>{const n=e.parentNode.parentNode,t=document.createElement("button");t.classList.add("copy-code"),t.innerHTML="copy";function s(){t.innerHTML="copied!",setTimeout(()=>{t.innerHTML="copy"},2e3)}t.addEventListener("click",t=>{if("clipboard"in navigator){navigator.clipboard.writeText(e.textContent),s();return}const n=document.createRange();n.selectNodeContents(e);const o=window.getSelection();o.removeAllRanges(),o.addRange(n);try{document.execCommand("copy"),s()}catch{}o.removeRange(n)}),n.classList.contains("highlight")?n.appendChild(t):n.parentNode.firstChild==n||(e.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName=="TABLE"?e.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(t):e.parentNode.appendChild(t))})</script></body></html>
