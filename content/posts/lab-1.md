@@ -65,9 +65,9 @@ tags: ["文件管理", "命令行"]
 
 注：本人这里已经完成相应操作，该内容只展示结果，后续操作将使用Ubantu20.04版本进行展示。
 
-![image-20261125213021961](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125213021961.png)
+![image-20261125213021961](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125213021961.png)
 
-![image-20261125213134083](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125213134083.png)
+![image-20261125213134083](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125213134083.png)
 
 #### （二）配置网络并验证虚拟机
 
@@ -78,11 +78,11 @@ ip addr        # 或 ifconfig
 hostname -I    # 直接显示 IP
 ```
 
-![image-20261125213506795](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125213506795.png)   
+![image-20261125213506795](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125213506795.png)   
 
-![image-20261125213521167](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125213521167.png)
+![image-20261125213521167](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125213521167.png)
 
-![image-20261125213545258](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125213545258.png)
+![image-20261125213545258](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125213545258.png)
 
 2.测试外网连通性：
 
@@ -90,7 +90,7 @@ hostname -I    # 直接显示 IP
 ping -c 4 www.baidu.com
 ```
 
-![image-20261125213604114](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125213604114.png) 
+![image-20261125213604114](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125213604114.png) 
 
   3.确保 SSH 服务已启动（若未安装则先安装 openssh-server）：
 
@@ -106,7 +106,7 @@ systemctl status ssh     # Ubuntu
 systemctl start sshd && systemctl enable sshd
 ```
 
-![image-20261125213647612](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125213647612.png)
+![image-20261125213647612](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125213647612.png)
 
 #### （三）基础命令练习
 
@@ -127,9 +127,9 @@ ls -l
 cd ~
 ```
 
-![image-20261125214106933](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125214106933.png)
+![image-20261125214106933](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125214106933.png)
 
-![image-20261125214116294](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125214116294.png)
+![image-20261125214116294](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125214116294.png)
 
 #### （四）克隆/导入导出生成第二台虚拟机
 
@@ -140,7 +140,7 @@ cd ~
 - 关闭第一台虚拟机（关机，不要仅挂起）。
 - 右键第一台虚拟机 →「管理」→「克隆」→ 选择「完整克隆」→ 命名第二台虚拟机。
 
-![image-20261125214939260](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125214939260.png)
+![image-20261125214939260](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125214939260.png)
 
 **启动第二台虚拟机，修改其 IP（避免与第一台冲突）与主机名：**
 
@@ -149,11 +149,11 @@ hostnamectl set-hostname node2    # 第二台改名，第一台可改 node1
 ip addr                           # 确认两台 IP 不同且可互通
 ```
 
-![image-20261125215402241](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125215402241.png)
+![image-20261125215402241](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125215402241.png)
 
-![image-20261125215536551](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125215536551.png)
+![image-20261125215536551](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125215536551.png)
 
-![image-20261125215413807](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125215413807.png)
+![image-20261125215413807](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125215413807.png)
 
 #### （五）使用SSH从另一台虚拟机远程连接另一台
 
@@ -165,9 +165,9 @@ ssh 用户名@第二台 IP        # 例如：ssh hanmei@192.168.1.102
 2. 登录成功后，在对端执行命令验证（如 uname -a、hostname），然后 exit 退出。
 ```
 
-![image-20261125221523530](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125221523530.png)
+![image-20261125221523530](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125221523530.png)
 
-![image-20261125221548949](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125221548949.png)
+![image-20261125221548949](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125221548949.png)
 
 ```
 3. （可选）配置 SSH 密钥免密登录，体验更安全的认证方式：
@@ -176,11 +176,11 @@ ssh-copy-id 用户名@第二台 IP  # 把公钥推送到对端
 ssh 用户名@第二台 IP          # 再次连接免输密码
 ```
 
-![image-20261125221905717](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125221905717.png)
+![image-20261125221905717](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125221905717.png)
 
-![image-20261125221918030](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125221918030.png)
+![image-20261125221918030](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125221918030.png)
 
-![image-20261125221926788](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125221926788.png)
+![image-20261125221926788](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125221926788.png)
 
 ### 五、思考题
 

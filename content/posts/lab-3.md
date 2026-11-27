@@ -35,7 +35,7 @@ tags: ["文件管理", "命令行"]
 vim age_room.sh
 ```
 
-<img src="C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261124215454035.png" alt="image-20261124215454035" style="zoom:100%;" />
+<img src="https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124215454035.png" alt="image-20261124215454035" style="zoom:100%;" />
 
 步骤2：编辑脚本内容如下
 
@@ -69,7 +69,7 @@ else
 fi
 ```
 
-![image-20261124220017642](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261124220017642.png)
+![image-20261124220017642](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124220017642.png)
 
 步骤3：赋予执行权限运行
 
@@ -91,11 +91,11 @@ chmod +x age_room.sh
 |    70    | Please wait at the door! |
 |   abc    | 错误：请输入有效的数字！ |
 
-![image-20261124220313076](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261124220313076.png)
+![image-20261124220313076](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124220313076.png)
 
-![image-20261124220250573](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261124220250573.png)
+![image-20261124220250573](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124220250573.png)
 
-![image-20261124220659559](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261124220659559.png)
+![image-20261124220659559](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124220659559.png)
 
 ##### 2、脚本2：test2_backup.sh
 
@@ -133,7 +133,7 @@ done
 echo "Backup Process Ends" | tee -a "$LOG_FILE"
 ```
 
-![image-20261124221415953](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261124221415953.png)
+![image-20261124221415953](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124221415953.png)
 
 步骤3：赋予执行权限
 
@@ -162,7 +162,7 @@ Backup Process Begins
 Backup Process Ends
 ```
 
-![image-20261124221146662](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261124221146662.png)
+![image-20261124221146662](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124221146662.png)
 
 步骤5：查看备份结果
 
@@ -173,7 +173,7 @@ ls -la | grep "bak"
 cat backup_logs/*.log
 ```
 
-![image-20261124221349484](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261124221349484.png)
+![image-20261124221349484](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124221349484.png)
 
 ##### 3、脚本调试联系
 
@@ -189,9 +189,9 @@ bash -x age_room.sh
 bash -x test2_backup.sh test_dir file2.c
 ```
 
-![image-20261124221900851](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261124221900851.png)
+![image-20261124221900851](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124221900851.png)
 
-![image-20261124222003710](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261124222003710.png)
+![image-20261124222003710](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124222003710.png)
 
 2.使用case语句改写脚本1
 
@@ -211,7 +211,7 @@ case "$age" in
 esac
 ```
 
-![image-20261124222346652](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261124222346652.png)
+![image-20261124222346652](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124222346652.png)
 
 #### （二）Makefile 实践
 
@@ -236,7 +236,7 @@ int main() {
 }
 ```
 
-![image-20261124223325967](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261124223325967.png)
+![image-20261124223325967](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124223325967.png)
 
 文件二（**hello.c**）：
 
@@ -250,7 +250,7 @@ void print_hello() {
 }
 ```
 
-![image-20261124223412085](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261124223412085.png)
+![image-20261124223412085](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124223412085.png)
 
 文件三（**hello.h**）：
 
@@ -263,7 +263,7 @@ void print_hello();
 #endif
 ```
 
-![image-20261124223452128](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261124223452128.png)
+![image-20261124223452128](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124223452128.png)
 
 ##### 步骤2：编写Makefile
 
@@ -297,7 +297,7 @@ clean:
 .PHONY: clean
 ```
 
-![image-20261124223535397](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261124223535397.png)
+![image-20261124223535397](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124223535397.png)
 
 ##### 步骤3：编译运行
 
@@ -312,13 +312,13 @@ ls -la
 make clean
 ```
 
-![image-2026112422363354](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261124223633540.png)
+![image-2026112422363354](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124223633540.png)
 
-![image-20261124223843454](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261124223843454.png)
+![image-20261124223843454](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124223843454.png)
 
-![image-20261124223724318](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261124223724318.png)
+![image-20261124223724318](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124223724318.png)
 
-![image-20261124223922673](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261124223922673.png)
+![image-20261124223922673](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124223922673.png)
 
 ##### 步骤4：编写Makefile（使用变量）
 
@@ -347,17 +347,17 @@ clean:
 .PHONY: all clean
 ```
 
-![image-20261125113443509](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125113443509.png)
+![image-20261125113443509](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125113443509.png)
 
 随后进行编译运行：
 
-![image-20261125113830191](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125113830191.png)
+![image-20261125113830191](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125113830191.png)
 
-![image-20261125113853765](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125113853765.png)
+![image-20261125113853765](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125113853765.png)
 
-![image-20261125113925839](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125113925839.png)
+![image-20261125113925839](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125113925839.png)
 
-![image-20261125114148048](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125114148048.png)
+![image-20261125114148048](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125114148048.png)
 
 ##### 步骤5：编写Makefile（版本3）
 
@@ -436,7 +436,7 @@ help:
 .PHONY: all run clean distclean depends help
 ```
 
-![image-20261125114746726](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125114746726.png)
+![image-20261125114746726](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125114746726.png)
 
 ##### 步骤6：测试Makefile个目标
 
@@ -455,7 +455,7 @@ make clean
 make distclean
 ```
 
-![image-20261125115635968](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125115635968.png)
+![image-20261125115635968](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125115635968.png)
 
 ### 三、思考题
 

@@ -82,7 +82,7 @@ cd file_experiment
 ls -R
 ```
 
-![image-20261125130304763](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125130304763.png)
+![image-20261125130304763](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125130304763.png)
 
 ```
 # 创建测试文件
@@ -94,7 +94,7 @@ echo "Error: test log" > file3.log
 cat file1.txt
 ```
 
-![image-20261125130402447](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125130402447.png)
+![image-20261125130402447](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125130402447.png)
 
 ##### 步骤2：文件复制与移动
 
@@ -112,7 +112,7 @@ mv *.txt dir1/
 tree .  # 若无 tree 命令，请执行 sudo apt install tree
 ```
 
-![image-20261125130551929](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125130551929.png)
+![image-20261125130551929](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125130551929.png)
 
 ##### 步骤3：文件链接
 
@@ -126,7 +126,7 @@ file hard_link_file1
 file soft_link_file1
 ```
 
-![image-20261125130805810](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125130805810.png)
+![image-20261125130805810](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125130805810.png)
 
 #### （二）Vim编辑器练习
 
@@ -151,9 +151,9 @@ zhao6 65 female Surveying
 sun7 88 male ComputerScience
 ```
 
-![image-20261125131320075](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125131320075.png)
+![image-20261125131320075](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125131320075.png)
 
-![image-20261125131328772](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125131328772.png)
+![image-20261125131328772](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125131328772.png)
 
 （3）按Esc回到普通模式；
 
@@ -171,17 +171,17 @@ vim student_scores.txt
 :wq # 保存退出，:w 保存，:wq 或 ZZ 保存退出，:q! 不保存强制退出。
 ```
 
-![image-20261125200513673](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125200513673.png)
+![image-20261125200513673](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125200513673.png)
 
-![image-20261125200945014](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125200945014.png)
+![image-20261125200945014](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125200945014.png)
 
-![image-20261125201101963](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125201101963.png)
+![image-20261125201101963](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125201101963.png)
 
-![image-20261125201206090](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125201206090.png)
+![image-20261125201206090](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125201206090.png)
 
-![image-20261125203234962](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125203234962.png)
+![image-20261125203234962](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125203234962.png)
 
-![image-20261125203245272](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125203245272.png)
+![image-20261125203245272](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125203245272.png)
 
 #### （三）文件过滤实践
 
@@ -195,7 +195,7 @@ huang9 70 Female Surveying
 lin10 82 Male Geology
 ```
 
-![image-20261125203750470](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125203750470.png)
+![image-20261125203750470](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125203750470.png)
 
 ##### 步骤6：grep检索
 
@@ -226,7 +226,7 @@ grep -c Geology student_scores.txt
 grep -rn "ssh" /etc/    # -n 表示显示行号
 ```
 
-![image-20261125204046122](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125204046122.png)
+![image-20261125204046122](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125204046122.png)
 
 ##### 步骤7：sed流编辑
 
@@ -241,7 +241,7 @@ sed -i 's/Male/Female/g' student_scores.txt
 sed -i.bak 's/ComputerScience/CS/g' student_scores.txt
 ```
 
-![image-20261125204238261](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125204238261.png)
+![image-20261125204238261](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125204238261.png)
 
 ```
 # 查看修改结果
@@ -257,7 +257,7 @@ sed -n '2,4p' student_scores.txt
 sed '/Geology/d' student_scores.txt
 ```
 
-![image-20261125204346087](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125204346087.png)
+![image-20261125204346087](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125204346087.png)
 
 ##### 步骤8：awk字段处理
 
@@ -284,7 +284,7 @@ END {
 awk 'NR==1 || $2>85 {print}' demo.txt
 ```
 
-![image-20261125204719468](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125204719468.png)
+![image-20261125204719468](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125204719468.png)
 
 ```
 # -F 指定分隔符（处理 passwd）
@@ -294,9 +294,9 @@ awk -F: '{print $1}' /etc/passwd
 awk '{print $4}' student_scores.txt | sort | uniq -c
 ```
 
-![image-20261125204805087](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125204805087.png)
+![image-20261125204805087](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125204805087.png)
 
-![image-20261125204819648](C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125204819648.png)
+![image-20261125204819648](https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125204819648.png)
 
 ##### 步骤9：管道组合
 
@@ -321,7 +321,7 @@ grep -E "8[0-9]|9[0-9]" student_scores.txt > high_scores.txt
 cat high_scores.txt # 显示内容
 ```
 
-<img src="C:\Users\27833\AppData\Roaming\Typora\typora-user-images\image-20261125205103330.png" alt="image-20261125205103330" style="zoom:80%;" />
+<img src="https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125205103330.png" alt="image-20261125205103330" style="zoom:80%;" />
 
 ### 五、思考题
 
