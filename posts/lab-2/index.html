@@ -109,14 +109,14 @@ mkdir -p file_experiment/{dir1, dir2, dir3}
 cd file_experiment
 # 查看目录结构
 ls -R
-</code></pre><p><img alt=image-20261125130304763 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125130304763.png></p><pre tabindex=0><code># 创建测试文件
+</code></pre><p><img alt=image-20261125130304763 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125130304763.png></p><pre tabindex=0><code># 创建测试文件
 touch file1.txt file2.txt file3.log
 echo &#34;Hello Linux&#34; &gt; file1.txt  # &gt;表示重定向符号，将内容导出到目标文件中
 echo &#34;This is file2&#34; &gt; file2.txt
 echo &#34;Error: test log&#34; &gt; file3.log
 # 查看文件内容
 cat file1.txt
-</code></pre><p><img alt=image-20261125130402447 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125130402447.png></p><h5 id=步骤2文件复制与移动>步骤2：文件复制与移动<a hidden class=anchor aria-hidden=true href=#步骤2文件复制与移动>#</a></h5><pre tabindex=0><code># 复制文件到子目录
+</code></pre><p><img alt=image-20261125130402447 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125130402447.png></p><h5 id=步骤2文件复制与移动>步骤2：文件复制与移动<a hidden class=anchor aria-hidden=true href=#步骤2文件复制与移动>#</a></h5><pre tabindex=0><code># 复制文件到子目录
 cp file1.txt dir1/
 cp file2.txt dir2/
 # 复制整个目录
@@ -127,21 +127,21 @@ mv file3.log dir3/error.log
 mv *.txt dir1/
 # 查看操作结果
 tree .  # 若无 tree 命令，请执行 sudo apt install tree
-</code></pre><p><img alt=image-20261125130551929 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125130551929.png></p><h5 id=步骤3文件链接>步骤3：文件链接<a hidden class=anchor aria-hidden=true href=#步骤3文件链接>#</a></h5><pre tabindex=0><code># 创建硬链接
+</code></pre><p><img alt=image-20261125130551929 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125130551929.png></p><h5 id=步骤3文件链接>步骤3：文件链接<a hidden class=anchor aria-hidden=true href=#步骤3文件链接>#</a></h5><pre tabindex=0><code># 创建硬链接
 ln file1.txt hard_link_file1
 # 创建符号链接（软链接）
 ln -s file1.txt soft_link_file1
 # 用 file 命令查看链接信息
 file hard_link_file1
 file soft_link_file1
-</code></pre><p><img alt=image-20261125130805810 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125130805810.png></p><h4 id=二vim编辑器练习>（二）Vim编辑器练习<a hidden class=anchor aria-hidden=true href=#二vim编辑器练习>#</a></h4><h5 id=步骤4使用vim创建编辑文件>步骤4：使用Vim创建编辑文件<a hidden class=anchor aria-hidden=true href=#步骤4使用vim创建编辑文件>#</a></h5><pre tabindex=0><code>#使用Vim创建编辑文件
+</code></pre><p><img alt=image-20261125130805810 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125130805810.png></p><h4 id=二vim编辑器练习>（二）Vim编辑器练习<a hidden class=anchor aria-hidden=true href=#二vim编辑器练习>#</a></h4><h5 id=步骤4使用vim创建编辑文件>步骤4：使用Vim创建编辑文件<a hidden class=anchor aria-hidden=true href=#步骤4使用vim创建编辑文件>#</a></h5><pre tabindex=0><code>#使用Vim创建编辑文件
 vim student_scores.txt
 </code></pre><p><strong>Vim操作流程：</strong></p><p>（1）按<code>i</code>进入插入模式；</p><p>（2）输出一下内容</p><pre tabindex=0><code>zhang3 85 male ComputerScience
 li4 92 female Geomatics
 wang5 78 male Geology
 zhao6 65 female Surveying
 sun7 88 male ComputerScience
-</code></pre><p><img alt=image-20261125131320075 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125131320075.png></p><p><img alt=image-20261125131328772 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125131328772.png></p><p>（3）按Esc回到普通模式；</p><p>（4）输入：wq保存退出</p><pre tabindex=0><code># 再次打开文件练习
+</code></pre><p><img alt=image-20261125131320075 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125131320075.png></p><p><img alt=image-20261125131328772 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125131328772.png></p><p>（3）按Esc回到普通模式；</p><p>（4）输入：wq保存退出</p><pre tabindex=0><code># 再次打开文件练习
 vim student_scores.txt
 :set nu # 显示行号
 # 按 i 进入插入模式，追加一行自己信息；按 Esc 回到普通模式。
@@ -150,12 +150,12 @@ vim student_scores.txt
                      #替换当前行，:%s/旧/新/g 替换整行，:%s/男/M/g 全文替换
 :%s/male/M/g  # 全文替换
 :wq # 保存退出，:w 保存，:wq 或 ZZ 保存退出，:q! 不保存强制退出。
-</code></pre><p><img alt=image-20261125200513673 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125200513673.png></p><p><img alt=image-20261125200945014 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125200945014.png></p><p><img alt=image-20261125201101963 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125201101963.png></p><p><img alt=image-20261125201206090 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125201206090.png></p><p><img alt=image-20261125203234962 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125203234962.png></p><p><img alt=image-20261125203245272 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125203245272.png></p><h4 id=三文件过滤实践>（三）文件过滤实践<a hidden class=anchor aria-hidden=true href=#三文件过滤实践>#</a></h4><h5 id=步骤5使用vim追加更多数据>步骤5：使用Vim追加更多数据<a hidden class=anchor aria-hidden=true href=#步骤5使用vim追加更多数据>#</a></h5><pre tabindex=0><code>vim student_scores.txt
+</code></pre><p><img alt=image-20261125200513673 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125200513673.png></p><p><img alt=image-20261125200945014 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125200945014.png></p><p><img alt=image-20261125201101963 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125201101963.png></p><p><img alt=image-20261125201206090 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125201206090.png></p><p><img alt=image-20261125203234962 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125203234962.png></p><p><img alt=image-20261125203245272 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125203245272.png></p><h4 id=三文件过滤实践>（三）文件过滤实践<a hidden class=anchor aria-hidden=true href=#三文件过滤实践>#</a></h4><h5 id=步骤5使用vim追加更多数据>步骤5：使用Vim追加更多数据<a hidden class=anchor aria-hidden=true href=#步骤5使用vim追加更多数据>#</a></h5><pre tabindex=0><code>vim student_scores.txt
 # 在插入模式下追加以下内容：
 chen8 95 Male ComputerScience
 huang9 70 Female Surveying
 lin10 82 Male Geology
-</code></pre><p><img alt=image-20261125203750470 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125203750470.png></p><h5 id=步骤6grep检索>步骤6：grep检索<a hidden class=anchor aria-hidden=true href=#步骤6grep检索>#</a></h5><pre tabindex=0><code>#基础查找
+</code></pre><p><img alt=image-20261125203750470 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125203750470.png></p><h5 id=步骤6grep检索>步骤6：grep检索<a hidden class=anchor aria-hidden=true href=#步骤6grep检索>#</a></h5><pre tabindex=0><code>#基础查找
 #grep 查找专业
 grep ComputerScience student_scores.txt
 
@@ -179,7 +179,7 @@ grep -c Geology student_scores.txt
 
 # grep 递归目录查找关键字 ssh，
 grep -rn &#34;ssh&#34; /etc/    # -n 表示显示行号
-</code></pre><p><img alt=image-20261125204046122 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125204046122.png></p><h5 id=步骤7sed流编辑>步骤7：sed流编辑<a hidden class=anchor aria-hidden=true href=#步骤7sed流编辑>#</a></h5><pre tabindex=0><code># sed 替换专业名称，替换并打印（不改原文件）
+</code></pre><p><img alt=image-20261125204046122 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125204046122.png></p><h5 id=步骤7sed流编辑>步骤7：sed流编辑<a hidden class=anchor aria-hidden=true href=#步骤7sed流编辑>#</a></h5><pre tabindex=0><code># sed 替换专业名称，替换并打印（不改原文件）
 sed &#39;s/ComputerScience/CS/g&#39; student_scores.txt
 
 # -i 直接修改原文件（建议先备份）
@@ -187,7 +187,7 @@ sed -i &#39;s/Male/Female/g&#39; student_scores.txt
 
 # 直接修改并备份 student_scores.txt.bak，直接修改原文件，但在修改前自动备份
 sed -i.bak &#39;s/ComputerScience/CS/g&#39; student_scores.txt
-</code></pre><p><img alt=image-20261125204238261 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125204238261.png></p><pre tabindex=0><code># 查看修改结果
+</code></pre><p><img alt=image-20261125204238261 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125204238261.png></p><pre tabindex=0><code># 查看修改结果
 cat student_scores.txt
 
 # 删除第 3 行，&#39;3d&#39; 删除第 3 行（3 = 行号，d = delete）
@@ -198,7 +198,7 @@ sed -n &#39;2,4p&#39; student_scores.txt
 
 # 删除含&#34;Geology&#34;的行
 sed &#39;/Geology/d&#39; student_scores.txt
-</code></pre><p><img alt=image-20261125204346087 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125204346087.png></p><h5 id=步骤8awk字段处理>步骤8：awk字段处理<a hidden class=anchor aria-hidden=true href=#步骤8awk字段处理>#</a></h5><pre tabindex=0><code># 打印指定字段（姓名、分数）
+</code></pre><p><img alt=image-20261125204346087 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125204346087.png></p><h5 id=步骤8awk字段处理>步骤8：awk字段处理<a hidden class=anchor aria-hidden=true href=#步骤8awk字段处理>#</a></h5><pre tabindex=0><code># 打印指定字段（姓名、分数）
 awk &#39;{print $1, $2}&#39; student_scores.txt
 
 # 条件过滤：分数&gt;80
@@ -218,12 +218,12 @@ END {
 
 # 首行或分数&gt;85
 awk &#39;NR==1 || $2&gt;85 {print}&#39; demo.txt
-</code></pre><p><img alt=image-20261125204719468 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125204719468.png></p><pre tabindex=0><code># -F 指定分隔符（处理 passwd）
+</code></pre><p><img alt=image-20261125204719468 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125204719468.png></p><pre tabindex=0><code># -F 指定分隔符（处理 passwd）
 awk -F: &#39;{print $1}&#39; /etc/passwd
 
 #统计专业出现次数|表示管道，sort 表示排序，uniq 表示去重
 awk &#39;{print $4}&#39; student_scores.txt | sort | uniq -c
-</code></pre><p><img alt=image-20261125204805087 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125204805087.png></p><p><img alt=image-20261125204819648 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125204819648.png></p><h5 id=步骤9管道组合>步骤9：管道组合<a hidden class=anchor aria-hidden=true href=#步骤9管道组合>#</a></h5><pre tabindex=0><code># 分组统计（按专业）
+</code></pre><p><img alt=image-20261125204805087 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125204805087.png></p><p><img alt=image-20261125204819648 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125204819648.png></p><h5 id=步骤9管道组合>步骤9：管道组合<a hidden class=anchor aria-hidden=true href=#步骤9管道组合>#</a></h5><pre tabindex=0><code># 分组统计（按专业）
 awk &#39;{sum[$4]+=$2; count[$4]++} END {for(i in sum) printf &#34;%s: 人数=%d, 平均分=%.2f\n&#34;, i, count[i], sum[i]/count[i]}&#39; student_scores.txt
 
 # 组合 1：先过滤再取列

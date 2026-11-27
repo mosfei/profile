@@ -89,9 +89,9 @@ elif [ &#34;$age&#34; -ge 60 ] &amp;&amp; [ &#34;$age&#34; -le 69 ]; then
 else
  	echo &#34;Please wait at the door！&#34;
 fi
-</code></pre><p><img alt=image-20261124220017642 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124220017642.png></p><p>步骤3：赋予执行权限运行</p><pre tabindex=0><code>chmod +x age_room.sh
+</code></pre><p><img alt=image-20261124220017642 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124220017642.png></p><p>步骤3：赋予执行权限运行</p><pre tabindex=0><code>chmod +x age_room.sh
 ./age_room.sh
-</code></pre><p>步骤4：测试不同年龄段</p><table><thead><tr><th style=text-align:center>输入年龄</th><th style=text-align:center>预期输出</th></tr></thead><tbody><tr><td style=text-align:center>25</td><td style=text-align:center>Please go to room 101!</td></tr><tr><td style=text-align:center>35</td><td style=text-align:center>Please go to room 201!</td></tr><tr><td style=text-align:center>45</td><td style=text-align:center>Please go to room 301!</td></tr><tr><td style=text-align:center>55</td><td style=text-align:center>Please go to room 401!</td></tr><tr><td style=text-align:center>65</td><td style=text-align:center>Please go to room 501!</td></tr><tr><td style=text-align:center>18</td><td style=text-align:center>Please wait at the door!</td></tr><tr><td style=text-align:center>70</td><td style=text-align:center>Please wait at the door!</td></tr><tr><td style=text-align:center>abc</td><td style=text-align:center>错误：请输入有效的数字！</td></tr></tbody></table><p><img alt=image-20261124220313076 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124220313076.png></p><p><img alt=image-20261124220250573 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124220250573.png></p><p><img alt=image-20261124220659559 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124220659559.png></p><h5 id=2脚本2test2_backupsh>2、脚本2：test2_backup.sh<a hidden class=anchor aria-hidden=true href=#2脚本2test2_backupsh>#</a></h5><p>步骤1：创建并编写脚本</p><pre tabindex=0><code>vim test2_backup.sh
+</code></pre><p>步骤4：测试不同年龄段</p><table><thead><tr><th style=text-align:center>输入年龄</th><th style=text-align:center>预期输出</th></tr></thead><tbody><tr><td style=text-align:center>25</td><td style=text-align:center>Please go to room 101!</td></tr><tr><td style=text-align:center>35</td><td style=text-align:center>Please go to room 201!</td></tr><tr><td style=text-align:center>45</td><td style=text-align:center>Please go to room 301!</td></tr><tr><td style=text-align:center>55</td><td style=text-align:center>Please go to room 401!</td></tr><tr><td style=text-align:center>65</td><td style=text-align:center>Please go to room 501!</td></tr><tr><td style=text-align:center>18</td><td style=text-align:center>Please wait at the door!</td></tr><tr><td style=text-align:center>70</td><td style=text-align:center>Please wait at the door!</td></tr><tr><td style=text-align:center>abc</td><td style=text-align:center>错误：请输入有效的数字！</td></tr></tbody></table><p><img alt=image-20261124220313076 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124220313076.png></p><p><img alt=image-20261124220250573 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124220250573.png></p><p><img alt=image-20261124220659559 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124220659559.png></p><h5 id=2脚本2test2_backupsh>2、脚本2：test2_backup.sh<a hidden class=anchor aria-hidden=true href=#2脚本2test2_backupsh>#</a></h5><p>步骤1：创建并编写脚本</p><pre tabindex=0><code>vim test2_backup.sh
 </code></pre><p>步骤2：编辑脚本内容如下：</p><pre tabindex=0><code>#!/bin/bash
 # 脚本2：备份指定的文件/目录，并记录带日期的日志
 # 功能：遍历所有传入参数，对存在的文件/目录进行备份，不存在则记录失败
@@ -115,7 +115,7 @@ for item in &#34;$@&#34;; do
     fi
 done
 echo &#34;Backup Process Ends&#34; | tee -a &#34;$LOG_FILE&#34;
-</code></pre><p><img alt=image-20261124221415953 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124221415953.png></p><p>步骤3：赋予执行权限</p><pre tabindex=0><code>chmod +x test2_backup.sh
+</code></pre><p><img alt=image-20261124221415953 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124221415953.png></p><p>步骤3：赋予执行权限</p><pre tabindex=0><code>chmod +x test2_backup.sh
 </code></pre><p>步骤4：准备测试数据并运行</p><pre tabindex=0><code># 创建测试文件/目录
 mkdir -p test_dir
 touch file2.c
@@ -124,15 +124,15 @@ touch file2.c
 </code></pre><p>预期输出：</p><pre tabindex=0><code>Backup Process Begins
 ........
 Backup Process Ends
-</code></pre><p><img alt=image-20261124221146662 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124221146662.png></p><p>步骤5：查看备份结果</p><pre tabindex=0><code># 查看生成的备份文件
+</code></pre><p><img alt=image-20261124221146662 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124221146662.png></p><p>步骤5：查看备份结果</p><pre tabindex=0><code># 查看生成的备份文件
 ls -la | grep &#34;bak&#34;
 # 查看日志文件
 cat backup_logs/*.log
-</code></pre><p><img alt=image-20261124221349484 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124221349484.png></p><h5 id=3脚本调试联系>3、脚本调试联系<a hidden class=anchor aria-hidden=true href=#3脚本调试联系>#</a></h5><p>1.使用bash -x 进行脚本调试</p><pre tabindex=0><code># 调试模式运行脚本1
+</code></pre><p><img alt=image-20261124221349484 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124221349484.png></p><h5 id=3脚本调试联系>3、脚本调试联系<a hidden class=anchor aria-hidden=true href=#3脚本调试联系>#</a></h5><p>1.使用bash -x 进行脚本调试</p><pre tabindex=0><code># 调试模式运行脚本1
 bash -x age_room.sh
 </code></pre><pre tabindex=0><code># 调试模式运行脚本2
 bash -x test2_backup.sh test_dir file2.c
-</code></pre><p><img alt=image-20261124221900851 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124221900851.png></p><p><img alt=image-20261124222003710 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124222003710.png></p><p>2.使用case语句改写脚本1</p><pre tabindex=0><code>#!/bin/bash
+</code></pre><p><img alt=image-20261124221900851 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124221900851.png></p><p><img alt=image-20261124222003710 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124222003710.png></p><p>2.使用case语句改写脚本1</p><pre tabindex=0><code>#!/bin/bash
 # age_room.sh 使用 case 改写
 clear
 
@@ -145,7 +145,7 @@ case &#34;$age&#34; in
     6[0-9]) echo &#34;Please go to room 501!&#34; ;;
     *)      echo &#34;Please wait at the door!&#34; ;;
 esac
-</code></pre><p><img alt=image-20261124222346652 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124222346652.png></p><h4 id=二makefile-实践>（二）Makefile 实践<a hidden class=anchor aria-hidden=true href=#二makefile-实践>#</a></h4><h5 id=步骤1准备c语言源文件>步骤1：准备C语言源文件<a hidden class=anchor aria-hidden=true href=#步骤1准备c语言源文件>#</a></h5><p>创建三个简单的C文件用于演示Makefile编译：</p><p>文件一（<strong>main.c</strong>）：</p><pre tabindex=0><code>#include &lt;stdio.h&gt;
+</code></pre><p><img alt=image-20261124222346652 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124222346652.png></p><h4 id=二makefile-实践>（二）Makefile 实践<a hidden class=anchor aria-hidden=true href=#二makefile-实践>#</a></h4><h5 id=步骤1准备c语言源文件>步骤1：准备C语言源文件<a hidden class=anchor aria-hidden=true href=#步骤1准备c语言源文件>#</a></h5><p>创建三个简单的C文件用于演示Makefile编译：</p><p>文件一（<strong>main.c</strong>）：</p><pre tabindex=0><code>#include &lt;stdio.h&gt;
 #include &#34;hello.h&#34;
 
 int main() {
@@ -157,20 +157,20 @@ int main() {
     printf(&#34;=========================================\n&#34;);
     return 0;
 }
-</code></pre><p><img alt=image-20261124223325967 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124223325967.png></p><p>文件二（<strong>hello.c</strong>）：</p><pre tabindex=0><code>#include &lt;stdio.h&gt;
+</code></pre><p><img alt=image-20261124223325967 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124223325967.png></p><p>文件二（<strong>hello.c</strong>）：</p><pre tabindex=0><code>#include &lt;stdio.h&gt;
 #include &#34;hello.h&#34;
 
 void print_hello() {
     printf(&#34;Welcome to Makefile practice!\n&#34;);
     printf(&#34;This program is built with Makefile.\n&#34;);
 }
-</code></pre><p><img alt=image-20261124223412085 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124223412085.png></p><p>文件三（<strong>hello.h</strong>）：</p><pre tabindex=0><code>#ifndef HELLO_H
+</code></pre><p><img alt=image-20261124223412085 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124223412085.png></p><p>文件三（<strong>hello.h</strong>）：</p><pre tabindex=0><code>#ifndef HELLO_H
 #define HELLO_H
 
 void print_hello();
 
 #endif
-</code></pre><p><img alt=image-20261124223452128 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124223452128.png></p><h5 id=步骤2编写makefile>步骤2：编写Makefile<a hidden class=anchor aria-hidden=true href=#步骤2编写makefile>#</a></h5><pre tabindex=0><code>vim Makefile
+</code></pre><p><img alt=image-20261124223452128 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124223452128.png></p><h5 id=步骤2编写makefile>步骤2：编写Makefile<a hidden class=anchor aria-hidden=true href=#步骤2编写makefile>#</a></h5><pre tabindex=0><code>vim Makefile
 </code></pre><pre tabindex=0><code># ==========================================================
 # Makefile - 基础版本
 # 功能：编译 hello 程序
@@ -192,7 +192,7 @@ clean:
 	rm -f hello main.o hello.o
 
 .PHONY: clean
-</code></pre><p><img alt=image-20261124223535397 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124223535397.png></p><h5 id=步骤3编译运行>步骤3：编译运行<a hidden class=anchor aria-hidden=true href=#步骤3编译运行>#</a></h5><pre tabindex=0><code># 执行编译
+</code></pre><p><img alt=image-20261124223535397 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124223535397.png></p><h5 id=步骤3编译运行>步骤3：编译运行<a hidden class=anchor aria-hidden=true href=#步骤3编译运行>#</a></h5><pre tabindex=0><code># 执行编译
 make
 # 查看生成的文件
 ls -la
@@ -200,7 +200,7 @@ ls -la
 ./hello
 # 清理目标文件
 make clean
-</code></pre><p><img alt=image-2026112422363354 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124223633540.png></p><p><img alt=image-20261124223843454 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124223843454.png></p><p><img alt=image-20261124223724318 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124223724318.png></p><p><img alt=image-20261124223922673 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261124223922673.png></p><h5 id=步骤4编写makefile使用变量>步骤4：编写Makefile（使用变量）<a hidden class=anchor aria-hidden=true href=#步骤4编写makefile使用变量>#</a></h5><pre tabindex=0><code># ==========================================================
+</code></pre><p><img alt=image-2026112422363354 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124223633540.png></p><p><img alt=image-20261124223843454 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124223843454.png></p><p><img alt=image-20261124223724318 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124223724318.png></p><p><img alt=image-20261124223922673 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261124223922673.png></p><h5 id=步骤4编写makefile使用变量>步骤4：编写Makefile（使用变量）<a hidden class=anchor aria-hidden=true href=#步骤4编写makefile使用变量>#</a></h5><pre tabindex=0><code># ==========================================================
 # Makefile - 使用变量
 # ==========================================================
 
@@ -222,7 +222,7 @@ clean:
 	rm -f $(TARGET) $(OBJS)
 
 .PHONY: all clean
-</code></pre><p><img alt=image-20261125113443509 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125113443509.png></p><p>随后进行编译运行：</p><p><img alt=image-20261125113830191 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125113830191.png></p><p><img alt=image-20261125113853765 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125113853765.png></p><p><img alt=image-20261125113925839 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125113925839.png></p><p><img alt=image-20261125114148048 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125114148048.png></p><h5 id=步骤5编写makefile版本3>步骤5：编写Makefile（版本3）<a hidden class=anchor aria-hidden=true href=#步骤5编写makefile版本3>#</a></h5><pre tabindex=0><code># ==========================================================
+</code></pre><p><img alt=image-20261125113443509 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125113443509.png></p><p>随后进行编译运行：</p><p><img alt=image-20261125113830191 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125113830191.png></p><p><img alt=image-20261125113853765 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125113853765.png></p><p><img alt=image-20261125113925839 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125113925839.png></p><p><img alt=image-20261125114148048 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125114148048.png></p><h5 id=步骤5编写makefile版本3>步骤5：编写Makefile（版本3）<a hidden class=anchor aria-hidden=true href=#步骤5编写makefile版本3>#</a></h5><pre tabindex=0><code># ==========================================================
 # Makefile - 增强版（完整功能）
 # ==========================================================
 # -------- 变量定义 --------
@@ -294,7 +294,7 @@ help:
 
 # -------- 伪目标声明 --------
 .PHONY: all run clean distclean depends help
-</code></pre><p><img alt=image-20261125114746726 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125114746726.png></p><h5 id=步骤6测试makefile个目标>步骤6：测试Makefile个目标<a hidden class=anchor aria-hidden=true href=#步骤6测试makefile个目标>#</a></h5><pre tabindex=0><code>#显示帮助
+</code></pre><p><img alt=image-20261125114746726 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125114746726.png></p><h5 id=步骤6测试makefile个目标>步骤6：测试Makefile个目标<a hidden class=anchor aria-hidden=true href=#步骤6测试makefile个目标>#</a></h5><pre tabindex=0><code>#显示帮助
 make help
 #编译程序
 make all
@@ -306,7 +306,7 @@ make depends
 make clean
 #彻底清理
 make distclean
-</code></pre><p><img alt=image-20261125115635968 loading=lazy src=c:\\Users\\27833\\AppData\\Roaming\\Typora\\typora-user-images\\image-20261125115635968.png></p><h3 id=三思考题>三、思考题<a hidden class=anchor aria-hidden=true href=#三思考题>#</a></h3><h4 id=1--脚本-1-除-ifelif-外能否用-case-语句改写请给出核心写法>1. 脚本 1 除 if/elif 外，能否用 case 语句改写？请给出核心写法。<a hidden class=anchor aria-hidden=true href=#1--脚本-1-除-ifelif-外能否用-case-语句改写请给出核心写法>#</a></h4><p>答：可以。使用 <code>case</code> 语句改写多分支判断时，代码结构会比 <code>if/elif</code> 更加清晰。但需要注意，<code>case</code> 语句使用的是 Shell 通配符，而不是正则表达式，因此范围匹配要写成 <code>2[0-9]</code> 的形式。</p><p><strong>核心写法如下：</strong></p><pre tabindex=0><code>case &#34;$age&#34; in
+</code></pre><p><img alt=image-20261125115635968 loading=lazy src=https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/image-20261125115635968.png></p><h3 id=三思考题>三、思考题<a hidden class=anchor aria-hidden=true href=#三思考题>#</a></h3><h4 id=1--脚本-1-除-ifelif-外能否用-case-语句改写请给出核心写法>1. 脚本 1 除 if/elif 外，能否用 case 语句改写？请给出核心写法。<a hidden class=anchor aria-hidden=true href=#1--脚本-1-除-ifelif-外能否用-case-语句改写请给出核心写法>#</a></h4><p>答：可以。使用 <code>case</code> 语句改写多分支判断时，代码结构会比 <code>if/elif</code> 更加清晰。但需要注意，<code>case</code> 语句使用的是 Shell 通配符，而不是正则表达式，因此范围匹配要写成 <code>2[0-9]</code> 的形式。</p><p><strong>核心写法如下：</strong></p><pre tabindex=0><code>case &#34;$age&#34; in
     2[0-9]) echo &#34;Please go to room 101!&#34; ;;
     3[0-9]) echo &#34;Please go to room 201!&#34; ;;
     4[0-9]) echo &#34;Please go to room 301!&#34; ;;
