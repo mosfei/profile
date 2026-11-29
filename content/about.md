@@ -6,6 +6,6 @@ draft: false
 ## 个人简介
 **姓名**: 黄明铚
 **专业**: 地球物理学
-<img src="https://cdn.jsdelivr.net/gh/Mosfei/pic-bed@main/photo.jpg" width="200" align="right" />
+<img src="https://raw.githubusercontent.com/Mosfei/pic-bed/main/photo.jpg" title="我的照片" width="200" align="right" />
 我是一名本科生，正在学习 Linux 系统管理、Shell 脚本与 Web 部署。
 本博客用于整理课程实验与平时作业笔记。
